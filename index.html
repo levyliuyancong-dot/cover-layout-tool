@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/zcool-qingke-huangyou@5.3.1/index.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/lxgw-wenkai@5.3.1/index.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@free-fonts/zhuque-fangsong@1.0.0/zhuque-fangsong.css">
-<title>封面排版工具 · Cover Layout Tool</title>
+<title>五步封面 · FiveStep Cover</title>
 <style>
   /* Fonts without a subset CSS package load as whole files from @fontpkg on jsDelivr. */
   @font-face{font-family:"YouShe BiaoTiHei";src:url("https://cdn.jsdelivr.net/npm/@fontpkg/you-she-biao-ti-hei@1.0.0/%E4%BC%98%E8%AE%BE%E6%A0%87%E9%A2%98%E9%BB%91.ttf") format("truetype");font-weight:400;font-display:swap}
@@ -54,7 +54,7 @@
   button:focus-visible, input:focus-visible, textarea:focus-visible{
     outline:3px solid var(--focus); outline-offset:2px;
   }
-  .wrap{max-width:1180px;margin:0 auto;padding:20px 22px 40px}
+  .wrap{max-width:1280px;margin:0 auto;padding:20px 22px 40px}
 
   /* ---------- top ---------- */
   .top{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 22px;margin-bottom:18px}
@@ -70,7 +70,7 @@
   .chip span{color:var(--muted);font-weight:500;margin-right:5px}
 
   /* ---------- layout ---------- */
-  .layout{display:grid;grid-template-columns:minmax(0,1fr) 408px;gap:26px;align-items:start}
+  .layout{display:grid;grid-template-columns:minmax(0,1fr) 368px;gap:22px;align-items:start}
   .preview-col{position:sticky;top:18px}
   .preview-bar{
     display:flex;justify-content:space-between;align-items:baseline;gap:12px;
@@ -79,7 +79,7 @@
   .preview-bar .lbl{font-weight:800;font-size:15px}
   .preview-bar .status{color:var(--muted);text-align:right}
   .canvas-wrap{
-    position:relative;width:min(100%, calc((100vh - 240px) * 0.75), 560px);
+    position:relative;width:min(100%, calc((100vh - 200px) * 0.75), 600px);
     margin:0 auto;border-radius:6px;overflow:hidden;box-shadow:var(--shadow);
     background:#d6d2cb;line-height:0;
   }
@@ -213,7 +213,10 @@
   .small-note{font-size:12.5px;color:var(--muted);line-height:1.65;margin:10px 0 0}
 
   /* ---------- body text layers ---------- */
-  .layer-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+  .layer-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .layer-tab{flex:1 1 72px}
+  button:disabled{opacity:.38;cursor:not-allowed}
+  .layer-order-note{font-size:12.5px;color:var(--muted);margin:8px 0 0;line-height:1.6}
   .layer-tab{
     border:1.5px solid var(--line);background:var(--surface);border-radius:11px;
     padding:9px 4px;min-height:48px;font-weight:800;font-size:14.5px;position:relative;
@@ -260,10 +263,143 @@
   }
   .swatch-del:hover{color:var(--ink);border-color:var(--muted)}
 
+
+  /* ---------- layer list + inspector layout ---------- */
+  .top{margin-bottom:14px}
+  .top h1{font-size:20px}
+  .top p{font-size:13.5px;margin-top:4px}
+  .controls{gap:12px}
+  .toolbar,.layer-box,.file-box{
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;
+    padding:12px 14px;
+  }
+  .tool-row{display:flex;align-items:center;gap:8px}
+  .tool-row + .tool-row{margin-top:10px}
+  .tool-row .spacer{flex:1}
+  .tool-btn{
+    border:1.5px solid var(--line);background:var(--surface);border-radius:9px;
+    min-height:38px;padding:0 12px;font-weight:700;font-size:13.5px;white-space:nowrap;
+  }
+  .tool-btn:hover:not(:disabled){border-color:var(--muted)}
+  .tool-lbl{font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap}
+  .toolbar select,.layer-box select{
+    min-height:38px;border:1.5px solid var(--line);border-radius:9px;
+    background:var(--surface);color:var(--ink);font:inherit;font-size:13.5px;
+    font-weight:600;padding:0 8px;max-width:100%;
+  }
+  .toolbar .export-btn{flex:1;min-height:42px;font-size:16px;border-radius:11px;width:auto}
+  .toolbar .export-meta{text-align:left;margin-top:8px;font-size:12.5px}
+  #customSizeRow{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:13px}
+  #customSizeRow[hidden]{display:none}
+  #customSizeRow input{
+    width:84px;min-height:36px;border:1.5px solid var(--line);border-radius:9px;
+    background:var(--surface);color:var(--ink);font:inherit;font-weight:700;
+    padding:0 8px;text-align:right;
+  }
+  .layer-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+  .layer-head h2{font-size:15px;font-weight:800;margin:0;flex:1}
+  .layer-head .tool-btn{min-height:34px;padding:0 10px;font-size:13px}
+  .add-row{display:flex;gap:8px}
+  .add-row .btn{flex:1;min-height:40px;padding:0 6px;font-size:13.5px;border-radius:9px}
+  .shape-menu{
+    border:1px solid var(--line);border-radius:11px;padding:10px;margin-top:8px;
+    background:var(--bg);
+  }
+  .shape-menu[hidden]{display:none}
+  .shape-menu .stroke-row{margin-top:0}
+  .layer-list{margin-top:12px;display:flex;flex-direction:column;gap:2px}
+  .layer-row{
+    display:flex;align-items:center;gap:8px;padding:4px 8px;border-radius:9px;
+    cursor:pointer;user-select:none;-webkit-user-select:none;
+  }
+  .layer-row:hover{background:var(--surface-2)}
+  .layer-row.selected{background:var(--surface-2);box-shadow:inset 0 0 0 1.5px var(--ink)}
+  .layer-row.drag-over-top{box-shadow:inset 0 2px 0 var(--focus)}
+  .layer-row.drag-over-bottom{box-shadow:inset 0 -2px 0 var(--focus)}
+  .layer-row.dragging{opacity:.45}
+  .layer-drag{color:var(--muted);cursor:grab;font-size:13px;letter-spacing:-2px;flex:none;width:14px;text-align:center}
+  .layer-drag.none{cursor:default;opacity:.35}
+  .layer-name{
+    flex:1;min-width:0;font-size:14px;font-weight:700;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis;
+  }
+  .layer-name .sub{color:var(--muted);font-weight:500;font-size:13px}
+  .layer-row.is-hidden .layer-name{color:var(--muted)}
+  .layer-tag{
+    flex:none;font-size:11.5px;font-weight:700;color:var(--muted);
+    border:1px solid var(--line);border-radius:999px;padding:2px 8px;
+  }
+  .layer-eye{
+    flex:none;width:32px;height:28px;border:0;border-radius:8px;background:transparent;
+    display:flex;align-items:center;justify-content:center;color:var(--ink);padding:0;
+  }
+  .layer-eye:hover{background:var(--bg)}
+  .layer-eye.off{color:var(--muted);opacity:.55}
+  .layer-eye svg{width:19px;height:19px;display:block}
+  .snap-row{
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px;
+    border-top:1px solid var(--line);padding-top:11px;font-size:13px;color:var(--muted);
+  }
+  .snap-row label{font-weight:600;display:flex;align-items:center;gap:6px}
+  .snap-row input[type=number]{
+    width:62px;min-height:32px;border:1.5px solid var(--line);border-radius:8px;
+    background:var(--surface);color:var(--ink);font:inherit;font-weight:700;
+    padding:0 6px;text-align:right;
+  }
+  .inspector-hint{
+    border:1.5px dashed var(--line);border-radius:14px;padding:22px 18px;
+    text-align:center;color:var(--muted);font-size:14px;line-height:1.7;
+    background:var(--surface);
+  }
+  .inspector-hint strong{color:var(--ink);display:block;font-size:15px;margin-bottom:2px}
+  section.card[hidden]{display:none}
+  section.card{padding:14px 16px 16px}
+  section.card h2{font-size:15px;margin-bottom:10px}
+  section.card > p.sub{display:none}
+  details.fold{border-top:1px solid var(--line);margin-top:14px;padding-top:4px}
+  details.fold > summary{
+    cursor:pointer;font-weight:700;font-size:14px;padding:8px 0;list-style:none;
+    display:flex;align-items:center;gap:6px;
+  }
+  details.fold > summary::-webkit-details-marker{display:none}
+  details.fold > summary::after{
+    content:"›";margin-left:auto;color:var(--muted);font-size:18px;line-height:1;
+    transition:transform .15s;
+  }
+  details.fold[open] > summary::after{transform:rotate(90deg)}
+  details.fold .fold-body{padding:2px 0 6px}
+  .file-box{padding:6px 16px 10px}
+  .file-box > summary{font-size:14.5px}
+  .file-box section.card{border:0;padding:6px 0 2px;background:transparent;border-radius:0}
+  .file-box .batch-title{font-weight:800;font-size:14px;margin:16px 0 8px}
+  .file-box textarea{
+    width:100%;border:1.5px solid var(--line);border-radius:11px;background:var(--surface);
+    color:var(--ink);font:inherit;font-size:14px;padding:10px 12px;resize:vertical;
+  }
+  .file-box .save-bar{justify-content:flex-start;margin-top:14px}
+  .preview-hint{
+    text-align:center;color:var(--muted);font-size:13px;margin-top:12px;line-height:1.6;
+  }
+  /* compact controls inside the inspector */
+  .slider-row{margin-top:10px}
+  .slider-row input[type=range]{height:30px}
+  .stroke-row{margin-top:10px}
+  .stroke-btn{min-height:36px;padding:5px 11px;font-size:13px}
+  .btn{min-height:42px;font-size:14px}
+  textarea#title{min-height:78px;font-size:17px}
+  textarea.body-text{min-height:62px;font-size:16px}
+  .font-grid{max-height:238px;overflow-y:auto;padding-right:2px;margin-bottom:10px}
+  .font-btn{min-height:58px}
+  .font-btn .f-sample{font-size:22px}
+  .col-btn{min-height:58px}
+  .color-tools{margin-top:8px}
+  .layer-tabs[hidden]{display:none}
+
   @media (max-width:900px){
     .layout{grid-template-columns:1fr;gap:20px}
     .preview-col{position:static}
     .canvas-wrap{width:min(100%,520px)}
+    .controls{width:100%}
     .chips{margin-left:0}
     .wrap{padding:16px 14px 36px}
   }
@@ -274,12 +410,8 @@
 
   <header class="top">
     <div>
-      <h1>封面排版工具</h1>
-      <p>不用 Photoshop 也能做封面：拖入照片、改标题和字体、放上 logo，就能导出 3:4 封面图。所有处理都在本地浏览器完成，不上传任何图片。</p>
-    </div>
-    <div class="chips" aria-label="导出规格">
-      <span class="chip"><span>封面比例</span>3:4</span>
-      <span class="chip"><span>导出 PNG</span>1080 × 1440</span>
+      <h1>五步封面</h1>
+      <p>五步之内，找到你要的。点图层、改内容、导出，所有处理都在本地浏览器完成，不上传任何图片。</p>
     </div>
   </header>
 
@@ -296,43 +428,92 @@
           aria-label="封面预览：上部斜面色块加大标题，下半部是上传的照片"></canvas>
         <button type="button" class="drop-hint" id="dropHint">拖入照片，或点这里上传</button>
       </div>
-      <div class="export-box">
-        <button type="button" class="export-btn" data-export>导出 PNG（1080 × 1440）</button>
+      <p class="preview-hint">点画布上的元素也能选中，拖动移位；选中后方向键微调，Esc 取消选中。</p>
+    </div>
+
+    <!-- controls: toolbar + layer list + inspector -->
+    <div class="controls panel">
+
+      <section class="toolbar" aria-label="工具栏">
+        <div class="tool-row">
+          <button type="button" class="tool-btn" id="undoBtn" disabled title="撤销（Ctrl/Cmd+Z）">↩ 撤销</button>
+          <button type="button" class="tool-btn" id="redoBtn" disabled title="重做（Ctrl/Cmd+Shift+Z）">↪ 重做</button>
+          <span class="spacer"></span>
+          <label class="tool-lbl" for="canvasRatio">画布比例</label>
+          <select id="canvasRatio">
+            <option value="1080x1440" selected>3:4</option>
+            <option value="1080x1920">9:16</option>
+            <option value="1080x1080">1:1</option>
+            <option value="1080x1350">4:5</option>
+            <option value="1920x1080">16:9</option>
+            <option value="custom">自定义</option>
+          </select>
+        </div>
+        <span id="customSizeRow" hidden>
+          <input type="number" id="customW" min="200" max="4000" step="10" value="1080" aria-label="自定义画布宽"> ×
+          <input type="number" id="customH" min="200" max="4000" step="10" value="1440" aria-label="自定义画布高">
+          <button type="button" class="tool-btn" id="customSizeApply">应用尺寸</button>
+        </span>
+        <div class="tool-row">
+          <button type="button" class="export-btn" data-export>导出 PNG（1080 × 1440）</button>
+          <label class="tool-lbl" for="exportFormat">格式</label>
+          <select id="exportFormat">
+            <option value="png" selected>PNG</option>
+            <option value="jpeg">JPG</option>
+            <option value="webp">WebP</option>
+          </select>
+        </div>
+        <div class="tool-row">
+          <label class="tool-lbl" for="exportSize">导出尺寸</label>
+          <select id="exportSize">
+            <option value="1080x1440" selected>1080 × 1440（画布尺寸）</option>
+          </select>
+          <label id="exportQualityRow" hidden>质量 <input type="range" id="exportQuality" min="10" max="100" step="1" value="92" style="vertical-align:middle;width:90px"> <span id="exportQualityOut">92%</span></label>
+          <label id="exportBgRow" hidden>JPG 底色 <input type="color" id="exportBg" value="#ffffff" class="color-pick" style="width:38px;height:32px"></label>
+        </div>
         <div class="export-meta">
-          <span class="size">导出尺寸 1080 × 1440</span> · 文件名 <span id="fileNamePreview"></span><br>
+          <span class="size" hidden>导出尺寸 1080 × 1440</span><span id="fileNamePreview" hidden></span>
           <span class="export-warn" id="exportWarn">尚未上传照片，导出会带占位色——先拖入一张照片。</span>
           <span class="export-done" id="exportDone" role="status" aria-live="polite"></span>
         </div>
-        <div class="export-meta" style="margin-top:8px">
-          <label>导出尺寸
-            <select id="exportSize">
-              <option value="1080x1440" selected>1080 × 1440（3:4 封面）</option>
-              <option value="1242x1660">1242 × 1660（3:4 高清）</option>
-              <option value="1080x1080">1080 × 1080（1:1 居中裁切）</option>
-              <option value="1920x1080">1920 × 1080（16:9 居中裁切）</option>
-            </select>
-          </label>
-          <button type="button" id="tplExport">导出模板 JSON</button>
-          <button type="button" id="tplImport">导入模板 JSON</button>
-          <input type="file" id="tplFile" accept="application/json,.json" hidden>
-        </div>
-        <div class="save-bar">
-          <span class="save-status" id="saveStatus" role="status" aria-live="polite">排版会自动存档，刷新回来还在</span>
-          <button type="button" id="clearSaveBtn">清除存档</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- controls -->
-    <div class="controls">
-
-      <section class="card" aria-labelledby="h-preset">
-        <h2 id="h-preset">示例预设</h2>
-        <p class="sub">点一下载入栏目颜色和标题，再拖入你的照片。</p>
-        <div class="preset-grid" id="presetGrid"></div>
       </section>
 
-      <section class="card" aria-labelledby="h-col">
+      <section class="layer-box" aria-label="图层">
+        <div class="layer-head">
+          <h2>图层</h2>
+          <button type="button" class="tool-btn" id="layerCopyBtn" disabled>复制</button>
+          <button type="button" class="tool-btn" id="layerDeleteBtn" disabled>删除</button>
+        </div>
+        <div class="add-row">
+          <button type="button" class="btn" id="bodyAddBtn">＋ 正文</button>
+          <button type="button" class="btn" id="uploadStickerBtn">＋ 贴纸</button>
+          <button type="button" class="btn" id="shapeMenuBtn" aria-expanded="false">＋ 形状</button>
+        </div>
+        <div class="shape-menu" id="shapeMenu" hidden>
+          <div class="stroke-row" id="shapeAddRow">
+          
+          <button type="button" class="stroke-btn" data-add-shape="ellipse">圆 / 椭圆</button>
+          <button type="button" class="stroke-btn" data-add-shape="rect">矩形</button>
+          <button type="button" class="stroke-btn" data-add-shape="roundrect">圆角矩形</button>
+          <button type="button" class="stroke-btn" data-add-shape="triangle">三角形</button>
+          <button type="button" class="stroke-btn" data-add-shape="arrow">箭头</button>
+          <button type="button" class="stroke-btn" data-add-shape="star">星形</button>
+          <button type="button" class="stroke-btn" data-add-shape="line">直线 / 分割线</button>
+        </div>
+        </div>
+        <div class="layer-list" id="layerList" role="listbox" aria-label="图层列表，拖动可排序"></div>
+        <div class="snap-row">
+          <label><input type="checkbox" id="snapToggle" checked> 拖动吸附参考线</label>
+          <label>安全边距 <input type="number" id="snapMargin" min="0" max="400" step="2" value="48"> px</label>
+        </div>
+      </section>
+
+      <div class="inspector" id="inspector">
+        <div class="inspector-hint" id="inspectorHint">
+          <strong>点一个图层开始编辑</strong>
+          在上面图层列表里选，或直接点画布上的元素。<br>选中哪层，这里只显示那层的设置。
+        </div>
+<section class="card" data-inspector="block" hidden aria-labelledby="h-col">
         <h2 id="h-col">色块</h2>
         <p class="sub">栏目颜色就是色块颜色，切换时标题第一行的栏目名会一起变。也可以不用栏目色，自己给色块选一个颜色，选了「栏目色」的文字和描边会跟着变。色块角度只转色块，不带动标题；标题自己的旋转角度在下面标题卡里单独调。色块还能开过渡渐变，像第 5 集蓝块那样由深到浅。</p>
         <div class="col-grid" id="colGrid"></div>
@@ -342,7 +523,12 @@
           <span class="s-lbl">自定义</span>
           <button type="button" class="stroke-btn" id="blockColorReset">恢复栏目色</button>
         </div>
-        <div class="stroke-row" id="blockGradientRow">
+        <div class="slider-row">
+          <div class="s-head"><label for="slant">分界线位置（色块占比；转到 90°/270° 时按宽度算，可超过 50:50）</label><output id="slantOut"></output></div>
+          <input type="range" id="slant" min="0" max="100" step="0.5" value="57.5">
+        </div>
+        <details class="fold more"><summary>更多设置 · 渐变 / 角度 / 斜边阴影与分割线</summary><div class="fold-body">
+<div class="stroke-row" id="blockGradientRow">
           <span class="s-lbl">色块渐变</span>
           <button type="button" class="stroke-btn" id="gradOffBtn">纯色</button>
           <button type="button" class="stroke-btn" id="gradOnBtn">过渡渐变</button>
@@ -390,10 +576,7 @@
             <button type="button" class="stroke-btn" data-block-angle="270">270°</button>
           </div>
         </div>
-        <div class="slider-row">
-          <div class="s-head"><label for="slant">分界线位置（色块占比；转到 90°/270° 时按宽度算，可超过 50:50）</label><output id="slantOut"></output></div>
-          <input type="range" id="slant" min="0" max="100" step="0.5" value="57.5">
-        </div>
+
         <div class="slider-row">
           <div class="s-head"><label for="edgeShadow">斜边阴影强度（色块压照片）</label><output id="edgeShadowOut"></output></div>
           <input type="range" id="edgeShadow" min="0" max="100" step="1" value="70">
@@ -409,21 +592,32 @@
         <div class="stroke-row" id="edgeLineRow">
           <span class="s-lbl">分割线颜色</span>
         </div>
+        <div class="stroke-row layer-order-row" data-layer-target="block">
+          <span class="s-lbl">图层顺序</span>
+          <button type="button" class="stroke-btn" data-order="up">上移一层</button>
+          <button type="button" class="stroke-btn" data-order="down">下移一层</button>
+          <button type="button" class="stroke-btn" data-order="top">置顶</button>
+          <button type="button" class="stroke-btn" data-order="bottom">置底</button>
+        </div>
+        <p class="layer-order-note">色块在叠放次序里往上/往下挪，预览和导出用的是同一张画布，叠放完全一致。照片是背景层，固定在最底。</p>
+      </div></details>
       </section>
 
-      <section class="card" aria-labelledby="h-title">
+      <section class="card" data-inspector="title" hidden aria-labelledby="h-title">
         <h2 id="h-title">标题</h2>
-        <p class="sub">一行一行写，第一行放栏目名。标题和正文一样，颜色、对齐、不透明度都能调，在预览上能直接拖动；标题旋转角度只转标题，跟色块角度互不影响。下面还有 4 层正文，拖其他地方是拖照片。</p>
+        <p class="sub">一行一行写，第一行放栏目名。标题和正文一样，颜色、对齐、不透明度都能调，在预览上能直接拖动；标题旋转角度只转标题，跟色块角度互不影响。下面还有正文层（可增删复制），拖其他地方是拖照片。</p>
         <label for="title" class="sub" style="display:block;margin-bottom:6px">标题文字（每行一句）</label>
         <textarea id="title" rows="3" spellcheck="false"></textarea>
+        <details class="fold font-fold"><summary id="titleFontSummary">字体</summary><div class="fold-body">
 
-        <p class="sub" style="margin:14px 0 8px;font-weight:700;color:var(--ink)">字体</p>
         <div class="font-grid" id="fontGrid"></div>
         <div class="btn-row">
           <button type="button" class="btn" id="uploadFontBtn">上传自己的字体文件</button>
         </div>
         <input type="file" id="fontInput" accept=".ttf,.otf,.woff,.woff2,font/*" hidden>
         <p class="font-note" id="fontNote">上面 19 款通过 CDN 在线加载（首次打开需联网，之后浏览器会缓存），按标题醒目 / 圆润可爱 / 书法手写 / 雅致宋楷分了组；圆体、娃娃体、报隶、行楷、宋体是 Mac 系统字体，手机上打开可能回退成苹方。自己上传的字体（ttf / otf / woff / woff2，把文件拖到预览上也行）3MB 以内的也会存进存档，刷新回来还在；超过 3MB 的存不下，上传时会提醒，刷新后要重新上传。</p>
+
+        </div></details>
 
         <div class="stroke-row" id="titleColorRow">
           <span class="s-lbl">文字颜色</span>
@@ -432,17 +626,18 @@
           <span class="s-lbl">对齐</span>
         </div>
 
-        <div class="slider-row">
+        <details class="fold more"><summary>更多设置 · 旋转 / 描边 / 阴影 / 底色条 / 竖排</summary><div class="fold-body">
+<div class="slider-row">
           <div class="s-head"><label for="fontSize">字号</label><output id="fontSizeOut"></output></div>
           <input type="range" id="fontSize" min="36" max="340" step="1" value="205">
         </div>
         <div class="slider-row">
           <div class="s-head"><label for="titleX">标题左右位置</label><output id="titleXOut"></output></div>
-          <input type="range" id="titleX" min="-540" max="540" step="2" value="0">
+          <input type="range" id="titleX" min="-2000" max="2000" step="2" value="0">
         </div>
         <div class="slider-row">
           <div class="s-head"><label for="titleY">标题上下位置</label><output id="titleYOut"></output></div>
-          <input type="range" id="titleY" min="-720" max="720" step="2" value="0">
+          <input type="range" id="titleY" min="-2000" max="2000" step="2" value="0">
         </div>
         <div class="slider-row">
           <div class="s-head"><label for="titleAngle">标题旋转角度（只转标题，不带动色块；默认 -26° 跟色块斜边平行）</label><span class="angle-num"><input type="number" id="titleAngleNum" min="-360" max="360" step="0.5" value="-26" aria-label="标题角度数字">°</span><output id="titleAngleOut" hidden></output></div>
@@ -479,24 +674,55 @@
           <div class="s-head"><label for="titleOpacity">不透明度</label><output id="titleOpacityOut"></output></div>
           <input type="range" id="titleOpacity" min="10" max="100" step="1" value="100">
         </div>
+
+        <div class="stroke-row" id="titleBgRow">
+          <span class="s-lbl">文字底色条</span>
+          <button type="button" class="stroke-btn" id="titleBgBtn">开启底色条</button>
+          <button type="button" class="stroke-btn" id="titleVerticalBtn">切换竖排</button>
+        </div>
+        <div class="stroke-row" id="titleBgColorRow">
+          <span class="s-lbl">底色条颜色</span>
+        </div>
+        <div class="slider-row"><div class="s-head"><label for="titleBgOpacity">底色条不透明度</label><output id="titleBgOpacityOut"></output></div>
+          <input type="range" id="titleBgOpacity" min="0" max="100" step="1" value="55"></div>
+        <div class="slider-row"><div class="s-head"><label for="titleBgPadX">底色条横向内边距</label><output id="titleBgPadXOut"></output></div>
+          <input type="range" id="titleBgPadX" min="0" max="240" step="1" value="30"></div>
+        <div class="slider-row"><div class="s-head"><label for="titleBgPadY">底色条纵向内边距</label><output id="titleBgPadYOut"></output></div>
+          <input type="range" id="titleBgPadY" min="0" max="240" step="1" value="16"></div>
+        <div class="slider-row"><div class="s-head"><label for="titleBgRadius">底色条圆角</label><output id="titleBgRadiusOut"></output></div>
+          <input type="range" id="titleBgRadius" min="0" max="240" step="1" value="20"></div>
+        <p class="small-note">底色条是整块文字一块底（多行不逐行分开），跟着标题一起旋转。竖排时每行变成一列、从右往左排，行距管列与列的间距，字距管字与字的上下间距，对齐管每列靠上/居中/靠下；标点和英文数字保持正立逐字往下排。</p>
+
+        <div class="stroke-row layer-order-row" data-layer-target="title">
+          <span class="s-lbl">图层顺序</span>
+          <button type="button" class="stroke-btn" data-order="up">上移一层</button>
+          <button type="button" class="stroke-btn" data-order="down">下移一层</button>
+          <button type="button" class="stroke-btn" data-order="top">置顶</button>
+          <button type="button" class="stroke-btn" data-order="bottom">置底</button>
+        </div>
+        <p class="layer-order-note">标题在叠放次序里往上/往下挪，预览和导出用的是同一张画布，叠放完全一致。照片是背景层，固定在最底。</p>
         <p class="small-note" style="display:flex;gap:10px;flex-wrap:wrap">
           <button type="button" class="btn" id="titleVisibleBtn" style="min-height:40px">隐藏标题</button>
           <button type="button" class="btn" id="resetLayout" style="min-height:40px">恢复默认排版（字号 / 位置 / 标题角度 / 色块角度 / 色块颜色 / 色块渐变 / 文字颜色 / 对齐 / 不透明度 / 分界线 / 斜边阴影 / 分割线 / 行距 / 字距 / 描边 / 标题阴影）</button>
         </p>
+      </div></details>
       </section>
 
-      <section class="card" aria-labelledby="h-body">
-        <h2 id="h-body">正文（4 层）</h2>
-        <p class="sub">1 个标题之外，再给你 4 层正文，每层独立：文字、字体、字号、颜色、描边、阴影、位置各调各的，在预览上直接拖。空着的层不显示，圆点表示这一层已经写了字。点预览上的正文也能选中它。</p>
-        <div class="layer-tabs" id="bodyTabs" role="tablist" aria-label="选择正文层"></div>
+      <section class="card" data-inspector="body" hidden aria-labelledby="h-body">
+        <h2 id="h-body">正文（可增删复制）</h2>
+        <p class="sub">1 个标题之外，正文层想加几层加几层，每层独立：文字、字体、字号、颜色、描边、阴影、底色条、横竖排、位置各调各的，在预览上直接拖。空着的层不显示，圆点表示这一层已经写了字。点预览上的正文也能选中它。</p>
+        <div class="layer-tabs" id="bodyTabs" hidden></div>
+
         <label for="bodyText" class="sub" style="display:block;margin-bottom:6px" id="bodyTextLabel">正文 1 文字（每行一句）</label>
         <textarea id="bodyText" class="body-text" rows="2" spellcheck="false" placeholder="写点什么，比如地址、时间、价格…"></textarea>
+        <details class="fold font-fold"><summary id="bodyFontSummary">字体</summary><div class="fold-body">
 
-        <p class="sub" style="margin:14px 0 8px;font-weight:700;color:var(--ink)">这一层的字体</p>
         <div class="font-grid" id="bodyFontGrid"></div>
         <div class="btn-row">
           <button type="button" class="btn" id="uploadBodyFontBtn">上传自己的字体文件</button>
         </div>
+
+        </div></details>
 
         <div class="stroke-row" id="bodyColorRow">
           <span class="s-lbl">文字颜色</span>
@@ -505,17 +731,18 @@
           <span class="s-lbl">对齐</span>
         </div>
 
-        <div class="slider-row">
+        <details class="fold more"><summary>更多设置 · 旋转 / 描边 / 阴影 / 底色条 / 竖排</summary><div class="fold-body">
+<div class="slider-row">
           <div class="s-head"><label for="bodyFontSize">字号</label><output id="bodyFontSizeOut"></output></div>
           <input type="range" id="bodyFontSize" min="24" max="180" step="1" value="56">
         </div>
         <div class="slider-row">
           <div class="s-head"><label for="bodyX">左右位置（中心距左）</label><output id="bodyXOut"></output></div>
-          <input type="range" id="bodyX" min="-540" max="1620" step="2" value="540">
+          <input type="range" id="bodyX" min="-1000" max="3000" step="2" value="540">
         </div>
         <div class="slider-row">
           <div class="s-head"><label for="bodyY">上下位置（中心距顶）</label><output id="bodyYOut"></output></div>
-          <input type="range" id="bodyY" min="-360" max="1800" step="2" value="1020">
+          <input type="range" id="bodyY" min="-1000" max="3000" step="2" value="1020">
         </div>
         <div class="slider-row">
           <div class="s-head"><label for="bodyAngle">旋转角度（不限制；可直接打数字，标题默认 -26°，想跟标题同向就填 -26）</label><span class="angle-num"><input type="number" id="bodyAngleNum" min="-360" max="360" step="0.5" value="0" aria-label="正文角度数字">°</span><output id="bodyAngleOut" hidden></output></div>
@@ -553,14 +780,43 @@
           <div class="s-head"><label for="bodyOpacity">不透明度</label><output id="bodyOpacityOut"></output></div>
           <input type="range" id="bodyOpacity" min="10" max="100" step="1" value="100">
         </div>
+
+        <div class="stroke-row" id="bodyBgRow">
+          <span class="s-lbl">文字底色条</span>
+          <button type="button" class="stroke-btn" id="bodyBgBtn">开启底色条</button>
+          <button type="button" class="stroke-btn" id="bodyVerticalBtn">切换竖排</button>
+        </div>
+        <div class="stroke-row" id="bodyBgColorRow">
+          <span class="s-lbl">底色条颜色</span>
+        </div>
+        <div class="slider-row"><div class="s-head"><label for="bodyBgOpacity">底色条不透明度</label><output id="bodyBgOpacityOut"></output></div>
+          <input type="range" id="bodyBgOpacity" min="0" max="100" step="1" value="55"></div>
+        <div class="slider-row"><div class="s-head"><label for="bodyBgPadX">底色条横向内边距</label><output id="bodyBgPadXOut"></output></div>
+          <input type="range" id="bodyBgPadX" min="0" max="200" step="1" value="20"></div>
+        <div class="slider-row"><div class="s-head"><label for="bodyBgPadY">底色条纵向内边距</label><output id="bodyBgPadYOut"></output></div>
+          <input type="range" id="bodyBgPadY" min="0" max="200" step="1" value="10"></div>
+        <div class="slider-row"><div class="s-head"><label for="bodyBgRadius">底色条圆角</label><output id="bodyBgRadiusOut"></output></div>
+          <input type="range" id="bodyBgRadius" min="0" max="200" step="1" value="14"></div>
+        <p class="small-note">底色条整块一块底，跟着这一层一起旋转。竖排规则和标题一样：每行一列、从右往左，行距管列距、字距管上下字距、对齐管靠上/居中/靠下。</p>
+
+        <div class="stroke-row layer-order-row" data-layer-target="body">
+          <span class="s-lbl">图层顺序</span>
+          <button type="button" class="stroke-btn" data-order="up">上移一层</button>
+          <button type="button" class="stroke-btn" data-order="down">下移一层</button>
+          <button type="button" class="stroke-btn" data-order="top">置顶</button>
+          <button type="button" class="stroke-btn" data-order="bottom">置底</button>
+        </div>
+        <p class="layer-order-note">选中的正文层在叠放次序里往上/往下挪，预览和导出用的是同一张画布，叠放完全一致。照片是背景层，固定在最底。</p>
         <p class="small-note" style="display:flex;gap:10px;flex-wrap:wrap">
           <button type="button" class="btn" id="bodyVisibleBtn" style="min-height:40px">隐藏这一层</button>
           <button type="button" class="btn" id="bodyClearBtn" style="min-height:40px">清空这一层文字</button>
           <button type="button" class="btn" id="bodyResetBtn" style="min-height:40px">这一层恢复默认排版</button>
         </p>
+      <div class="btn-row" style="margin-top:12px"><button type="button" class="btn" id="bodyCopyBtn">复制这一层</button><button type="button" class="btn" id="bodyDeleteBtn">删除这一层</button></div>
+</div></details>
       </section>
 
-      <section class="card" aria-labelledby="h-photo">
+      <section class="card" data-inspector="photo" hidden aria-labelledby="h-photo">
         <h2 id="h-photo">照片</h2>
         <p class="sub">上传后在预览上拖照片调位置，拖标题是动标题。</p>
         <div class="btn-row">
@@ -571,23 +827,59 @@
         <input type="file" id="fileInput" accept="image/*" hidden>
         <p class="photo-info" id="photoInfo">还没有照片。也可以把图片拖到预览上，或复制图片后在这里粘贴（⌘V）。</p>
 
-        <div class="slider-row">
+        <details class="fold more"><summary>更多设置 · 旋转 / 翻转 / 亮度对比 / 暗角压暗</summary><div class="fold-body">
+<div class="slider-row">
           <div class="s-head"><label for="photoScale">照片缩放</label><output id="photoScaleOut"></output></div>
           <input type="range" id="photoScale" min="100" max="260" step="1" value="100">
         </div>
         <div class="slider-row">
           <div class="s-head"><label for="photoX">左右偏移</label><output id="photoXOut"></output></div>
-          <input type="range" id="photoX" min="-700" max="700" step="2" value="0">
+          <input type="range" id="photoX" min="-1400" max="1400" step="2" value="0">
         </div>
         <div class="slider-row">
           <div class="s-head"><label for="photoY">上下偏移</label><output id="photoYOut"></output></div>
-          <input type="range" id="photoY" min="-700" max="700" step="2" value="0">
+          <input type="range" id="photoY" min="-1400" max="1400" step="2" value="0">
         </div>
+        <div class="slider-row">
+          <div class="s-head"><label for="photoAngle">照片旋转角度（只转照片，不带动其他层）</label><span class="angle-num"><input type="number" id="photoAngleNum" min="-360" max="360" step="0.5" value="0" aria-label="照片角度数字">°</span><output id="photoAngleOut" hidden></output></div>
+          <input type="range" id="photoAngle" min="-360" max="360" step="0.5" value="0">
+          <div class="stroke-row" style="margin-top:4px">
+            <span class="s-lbl">快速角度</span>
+            <button type="button" class="stroke-btn" data-photo-angle="0">0°</button>
+            <button type="button" class="stroke-btn" data-photo-angle="90">90°</button>
+            <button type="button" class="stroke-btn" data-photo-angle="180">180°</button>
+            <button type="button" class="stroke-btn" data-photo-angle="270">270°</button>
+            <button type="button" class="stroke-btn" id="photoFlipXBtn">水平翻转</button>
+            <button type="button" class="stroke-btn" id="photoFlipYBtn">垂直翻转</button>
+          </div>
+        </div>
+        <p class="sub" style="margin:16px 0 0;font-weight:700;color:var(--ink)">照片处理</p>
+        <div class="slider-row"><div class="s-head"><label for="photoBrightness">亮度</label><output id="photoBrightnessOut"></output></div>
+          <input type="range" id="photoBrightness" min="0" max="300" step="1" value="100"></div>
+        <div class="slider-row"><div class="s-head"><label for="photoContrast">对比度</label><output id="photoContrastOut"></output></div>
+          <input type="range" id="photoContrast" min="0" max="300" step="1" value="100"></div>
+        <div class="slider-row"><div class="s-head"><label for="photoSaturate">饱和度</label><output id="photoSaturateOut"></output></div>
+          <input type="range" id="photoSaturate" min="0" max="300" step="1" value="100"></div>
+        <div class="slider-row"><div class="s-head"><label for="photoBlur">模糊</label><output id="photoBlurOut"></output></div>
+          <input type="range" id="photoBlur" min="0" max="60" step="0.5" value="0"></div>
+        <div class="slider-row"><div class="s-head"><label for="photoVignette">暗角</label><output id="photoVignetteOut"></output></div>
+          <input type="range" id="photoVignette" min="0" max="100" step="1" value="0"></div>
+        <div class="slider-row"><div class="s-head"><label for="photoGradDark">渐变压暗强度</label><output id="photoGradDarkOut"></output></div>
+          <input type="range" id="photoGradDark" min="0" max="100" step="1" value="0"></div>
+        <div class="slider-row">
+          <div class="s-head"><label for="photoGradAngle">压暗方向（0° 从左压，90° 从上压）</label><span class="angle-num"><input type="number" id="photoGradAngleNum" min="-360" max="360" step="1" value="90" aria-label="压暗方向数字">°</span><output id="photoGradAngleOut" hidden></output></div>
+          <input type="range" id="photoGradAngle" min="-360" max="360" step="1" value="90">
+        </div>
+        <div class="slider-row"><div class="s-head"><label for="photoGradRange">压暗范围（从边缘往里铺多远）</label><output id="photoGradRangeOut"></output></div>
+          <input type="range" id="photoGradRange" min="5" max="100" step="1" value="55"></div>
+        <p class="small-note">照片转起来后四角可能露出底色，把照片缩放拉大就能盖满。亮度/对比/饱和 100% 是原图，暗角和压暗 0 是关。</p>
+
+      </div></details>
       </section>
 
-      <section class="card" id="logoCard" aria-labelledby="h-logo">
+      <section class="card" data-inspector="logo" hidden id="logoCard" aria-labelledby="h-logo">
         <h2 id="h-logo">Logo</h2>
-        <p class="sub">上传透明底 PNG。Logo 是浮在整个画布最上层的一层，不固定在任何区域：压在色块、标题、照片上都行，在预览上直接拖到任意位置，也能用下面滑杆精确定位，还可以拖出画布边缘做出血。把 logo 文件拖到这张卡片上也行，拖到预览上会被当成照片。</p>
+        <p class="sub">上传透明底 PNG。Logo 是浮在整个画布上的一层（叠放次序可在下面调），不固定在任何区域：压在色块、标题、照片上都行，在预览上直接拖到任意位置，也能用下面滑杆精确定位，还可以拖出画布边缘做出血。把 logo 文件拖到这张卡片上也行，拖到预览上会被当成照片。</p>
         <div class="btn-row">
           <button type="button" class="btn primary" id="uploadLogoBtn">上传 Logo</button>
           <button type="button" class="btn" id="removeLogo" hidden>移除 Logo</button>
@@ -595,13 +887,14 @@
         </div>
         <input type="file" id="logoInput" accept="image/*" hidden>
         <p class="photo-info" id="logoInfo">还没有 Logo。上传后它先出现在画布中央，拖到你想要的位置就行。</p>
-        <div class="slider-row">
+        <details class="fold more"><summary>更多设置 · 不透明度 / 阴影 / 反白反黑 / 旋转</summary><div class="fold-body">
+<div class="slider-row">
           <div class="s-head"><label for="logoX">Logo 左右位置（中心距左）</label><output id="logoXOut"></output></div>
-          <input type="range" id="logoX" min="-540" max="1620" step="2" value="540">
+          <input type="range" id="logoX" min="-1000" max="3000" step="2" value="540">
         </div>
         <div class="slider-row">
           <div class="s-head"><label for="logoY">Logo 上下位置（中心距顶）</label><output id="logoYOut"></output></div>
-          <input type="range" id="logoY" min="-720" max="2160" step="2" value="720">
+          <input type="range" id="logoY" min="-1000" max="3000" step="2" value="720">
         </div>
         <div class="slider-row">
           <div class="s-head"><label for="logoSize">Logo 大小（宽度）</label><output id="logoSizeOut"></output></div>
@@ -622,12 +915,105 @@
         <div class="stroke-row" id="logoTintRow">
           <span class="s-lbl">Logo 颜色</span>
         </div>
+        <div class="slider-row">
+          <div class="s-head"><label for="logoAngle">Logo 旋转角度（只转 Logo，不带动其他层）</label><span class="angle-num"><input type="number" id="logoAngleNum" min="-360" max="360" step="0.5" value="0" aria-label="Logo 角度数字">°</span><output id="logoAngleOut" hidden></output></div>
+          <input type="range" id="logoAngle" min="-360" max="360" step="0.5" value="0">
+          <div class="stroke-row" style="margin-top:4px">
+            <span class="s-lbl">快速角度</span>
+            <button type="button" class="stroke-btn" data-logo-angle="0">0°</button>
+            <button type="button" class="stroke-btn" data-logo-angle="-26">-26°</button>
+            <button type="button" class="stroke-btn" data-logo-angle="90">90°</button>
+            <button type="button" class="stroke-btn" data-logo-angle="180">180°</button>
+            <button type="button" class="stroke-btn" data-logo-angle="270">270°</button>
+          </div>
+        </div>
+        <div class="stroke-row layer-order-row" data-layer-target="logo">
+          <span class="s-lbl">图层顺序</span>
+          <button type="button" class="stroke-btn" data-order="up">上移一层</button>
+          <button type="button" class="stroke-btn" data-order="down">下移一层</button>
+          <button type="button" class="stroke-btn" data-order="top">置顶</button>
+          <button type="button" class="stroke-btn" data-order="bottom">置底</button>
+        </div>
+        <p class="layer-order-note">Logo在叠放次序里往上/往下挪，预览和导出用的是同一张画布，叠放完全一致。照片是背景层，固定在最底。</p>
+      </div></details>
       </section>
 
-      <div class="export-box" style="margin:0;width:100%">
-        <button type="button" class="export-btn" data-export>导出 PNG（1080 × 1440）</button>
-        <div class="export-meta">封面是 3:4，视频本身是 9:16，别混。导出图就是上面预览的样子。</div>
-      </div>
+
+      <section class="card" data-inspector="extra" hidden aria-labelledby="h-extra">
+        <h2 id="h-extra">贴纸与形状</h2>
+        <p class="sub">贴纸图可以加多张，形状想加几个加几个；每一层都能在预览上拖动，缩放、旋转、不透明度、隐藏、复制、删除、图层顺序都独立调。贴纸图会存进自动存档，图太大会提醒、不会悄悄丢。</p>
+
+        <input type="file" id="stickerInput" accept="image/*" multiple hidden>
+
+        <p class="photo-info" id="extraInfo">还没有贴纸或形状。加了之后点下面的标签选中，在预览上点它也能选中。</p>
+        <div class="layer-tabs" id="extraTabs" hidden></div>
+        <div id="extraControls" hidden>
+          <div class="stroke-row" id="extraFillRow"><span class="s-lbl">填充颜色</span></div>
+
+          <div class="slider-row"><div class="s-head"><label for="extraX">左右位置（中心距左）</label><output id="extraXOut"></output></div>
+            <input type="range" id="extraX" min="-1000" max="3000" step="2" value="540"></div>
+          <div class="slider-row"><div class="s-head"><label for="extraY">上下位置（中心距顶）</label><output id="extraYOut"></output></div>
+            <input type="range" id="extraY" min="-1000" max="3000" step="2" value="720"></div>
+          <div class="slider-row"><div class="s-head"><label for="extraW">宽度</label><output id="extraWOut"></output></div>
+            <input type="range" id="extraW" min="8" max="2160" step="2" value="320"></div>
+          <div class="slider-row"><div class="s-head"><label for="extraH">高度</label><output id="extraHOut"></output></div>
+            <input type="range" id="extraH" min="4" max="2880" step="2" value="320"></div>
+          <details class="fold more"><summary>更多设置 · 描边 / 旋转 / 不透明度</summary><div class="fold-body">
+          <div class="stroke-row" id="extraStrokeRow"><span class="s-lbl">描边颜色</span></div>
+          <div class="slider-row">
+            <div class="s-head"><label for="extraAngle">旋转角度（只转这一层）</label><span class="angle-num"><input type="number" id="extraAngleNum" min="-360" max="360" step="0.5" value="0" aria-label="贴纸形状角度数字">°</span><output id="extraAngleOut" hidden></output></div>
+            <input type="range" id="extraAngle" min="-360" max="360" step="0.5" value="0">
+          </div>
+          <div class="slider-row"><div class="s-head"><label for="extraOpacity">不透明度</label><output id="extraOpacityOut"></output></div>
+            <input type="range" id="extraOpacity" min="0" max="100" step="1" value="100"></div>
+          <div class="slider-row"><div class="s-head"><label for="extraStrokeWidth">描边粗细（形状用，0 为无描边）</label><output id="extraStrokeWidthOut"></output></div>
+            <input type="range" id="extraStrokeWidth" min="0" max="80" step="1" value="0"></div>
+          <p class="small-note" style="display:flex;gap:10px;flex-wrap:wrap">
+            <button type="button" class="btn" id="extraVisibleBtn" style="min-height:40px">隐藏这一层</button>
+            <button type="button" class="btn" id="extraCopyBtn" style="min-height:40px">复制这一层</button>
+            <button type="button" class="btn" id="extraDeleteBtn" style="min-height:40px">删除这一层</button>
+          </p>
+        <div class="stroke-row layer-order-row" data-layer-target="extra">
+          <span class="s-lbl">图层顺序</span>
+          <button type="button" class="stroke-btn" data-order="up">上移一层</button>
+          <button type="button" class="stroke-btn" data-order="down">下移一层</button>
+          <button type="button" class="stroke-btn" data-order="top">置顶</button>
+          <button type="button" class="stroke-btn" data-order="bottom">置底</button>
+        </div>
+        <p class="layer-order-note">选中的贴纸/形状层在叠放次序里往上/往下挪，预览和导出用的是同一张画布，叠放完全一致。照片是背景层，固定在最底。</p>
+        </div></details>
+        </div>
+      </section>
+
+            </div>
+
+      <details class="fold file-box" id="fileBox">
+        <summary>文件与批量 · 预设 / 模板 / 批量导出 / 存档</summary>
+        <div class="fold-body">
+<section class="card" aria-labelledby="h-preset">
+        <h2 id="h-preset">示例预设</h2>
+        <p class="sub">点一下载入栏目颜色和标题，再拖入你的照片。</p>
+        <div class="preset-grid" id="presetGrid"></div>
+      </section>
+
+                <p class="batch-title">批量导出（同一版式换标题，一行一张，打包 ZIP）</p>
+          <textarea id="batchTitles" rows="4" spellcheck="false" placeholder="每行一个标题，比如：&#10;第一张的标题&#10;第二张的标题"></textarea>
+          <textarea id="batchBodies" rows="3" spellcheck="false" placeholder="可选：同时换正文 1，一行对应一张，空行表示那张不换" style="margin-top:8px"></textarea>
+          <div class="btn-row" style="margin-top:8px">
+            <button type="button" class="btn" id="batchExportBtn">批量导出 ZIP</button>
+            <span id="batchStatus" role="status" aria-live="polite"></span>
+          </div>
+          <div class="btn-row" style="margin-top:16px">
+            <button type="button" class="btn" id="tplExport">导出模板 JSON</button>
+            <button type="button" class="btn" id="tplImport">导入模板 JSON</button>
+            <input type="file" id="tplFile" accept="application/json,.json" hidden>
+          </div>
+          <div class="save-bar">
+            <span class="save-status" id="saveStatus" role="status" aria-live="polite">排版会自动存档，刷新回来还在</span>
+            <button type="button" id="clearSaveBtn">清除存档</button>
+          </div>
+        </div>
+      </details>
 
     </div>
   </div>
@@ -636,7 +1022,7 @@
 <script>
 (function(){
   "use strict";
-  var W = 1080, H = 1440;
+  var W = 1080, H = 1440; // mutable: canvas ratio switch (item 12) rescales layers
 
   var FONTS = [
     { id:"youshehei", label:"优设标题黑", cat:"标题醒目", family:'"YouShe BiaoTiHei","PingFang SC",sans-serif', weight:400 },
@@ -713,7 +1099,16 @@
     photoScale:100, photoX:0, photoY:0,
     logo:null, logoName:"", logoUrl:"", logoTint:"original",
     logoX:540, logoY:720, logoW:360, logoOpacity:100,
-    logoShadow:65, logoShadowSize:36
+    logoShadow:65, logoShadowSize:36, logoAngle:0,
+    photoAngle:0, photoFlipX:false, photoFlipY:false,
+    photoBrightness:100, photoContrast:100, photoSaturate:100,
+    photoBlur:0, photoVignette:0,
+    photoGradDark:0, photoGradAngle:90, photoGradRange:55,
+    titleBgOn:false, titleBgColor:"#1b1a17", titleBgOpacity:55,
+    titleBgPadX:30, titleBgPadY:16, titleBgRadius:20, titleVertical:false,
+    canvasW:1080, canvasH:1440,
+    photoVisible:true, blockVisible:true, logoVisible:true,
+    layerOrder:null
   };
 
   /* four independent body-text layers under the one title */
@@ -728,24 +1123,68 @@
     { id:"center", label:"居中" },
     { id:"right", label:"右对齐" }
   ];
+  var bodyUid = 0, extraUid = 0;
   function bodyDefault(i){
     return {
+      id:"b" + (++bodyUid),
       text:"", fontId:"pingfang", fontSize:56,
       x:540, y:1020 + i*110, angle:0,
       lineHeight:125, letterSpacing:0,
       strokeWidth:0, strokeColorId:"black", strokeCustomColor:"#1b1a17",
       shadow:55, opacity:100,
       colorId:"white", customColor:"#ffffff",
-      align:"center", visible:true
+      align:"center", visible:true, vertical:false,
+      bgOn:false, bgColor:"#1b1a17", bgOpacity:55,
+      bgPadX:20, bgPadY:10, bgRadius:14
     };
   }
-  var bodies = [bodyDefault(0), bodyDefault(1), bodyDefault(2), bodyDefault(3)];
+  var bodies = [bodyDefault(0)]; // one to start; ＋正文 adds more
   var selectedBody = 0;
   function curBody(){ return bodies[selectedBody]; }
 
   var titleHit = null; // last drawn title box, for drag hit-testing
   var logoHit = null;  // last drawn logo box, for drag hit-testing
-  var bodyHits = [null, null, null, null];
+  var bodyHits = [];
+  /* sticker / shape layers (item 6). img is a live Image (not serialized);
+     dataUrl is the storage copy for stickers. */
+  var extras = [];
+  var extraHits = {}; // id -> hit box
+  var selectedExtraId = null;
+  function curExtra(){
+    for (var i=0;i<extras.length;i++) if (extras[i].id===selectedExtraId) return extras[i];
+    return null;
+  }
+  /* layer stacking (item 2): bottom -> top. Photo is the background and
+     always stays at the very bottom. Preview and export are the same
+     canvas, so draw order here IS the export order. */
+  function defaultLayerOrder(){
+    var o = ["block","title"];
+    bodies.forEach(function(b){ o.push("body:"+b.id); });
+    extras.forEach(function(x){ o.push("extra:"+x.id); });
+    o.push("logo");
+    return o;
+  }
+  function normalizeLayerOrder(){
+    var valid = {};
+    defaultLayerOrder().forEach(function(id){ valid[id]=true; });
+    var o = (Array.isArray(state.layerOrder) ? state.layerOrder : [])
+      .filter(function(id){ return valid[id]; });
+    defaultLayerOrder().forEach(function(id){
+      if (o.indexOf(id) >= 0) return;
+      if (id === "block") o.unshift(id);
+      else if (id === "logo") o.push(id);
+      else {
+        var li = o.indexOf("logo");
+        if (li >= 0) o.splice(li, 0, id); else o.push(id);
+      }
+    });
+    state.layerOrder = o;
+    return o;
+  }
+  /* selection (item 10) + snap guides (item 9): overlay only, never exported */
+  var selectedLayer = null; // {kind:"title"|"body"|"logo"|"block"|"extra"|"photo", id}
+  var snapGuides = { x:[], y:[] };
+  var suppressOverlay = false;
   var logoTintCache = { key:"", canvas:null };
 
   function $(id){ return document.getElementById(id); }
@@ -839,7 +1278,10 @@
       var bf = fontById(b.fontId);
       jobs.push(document.fonts.load(bf.weight + " 100px " + bf.family, b.text));
     });
-    return Promise.all(jobs).then(function(){ draw(); }, function(){});
+    // never let a slow font CDN hang export/batch forever
+    var timeout = new Promise(function(resolve){ setTimeout(resolve, 2500); });
+    return Promise.race([Promise.all(jobs), timeout])
+      .then(function(){ draw(); }, function(){});
   }
 
   function logoSource(){
@@ -858,19 +1300,179 @@
     return c;
   }
 
-  /* ---------- drawing ---------- */
-  function draw(){
-    ctx.save();
-    ctx.clearRect(0,0,W,H);
+  /* ---------- drawing ----------
+     Preview and export share this one canvas (export copies it), so the
+     stacking order, transforms, filters and text layout below are by
+     construction identical in the exported file. */
+  function roundRectPath(g, x, y, w, h, r){
+    r = Math.max(0, Math.min(r, w/2, h/2));
+    g.beginPath();
+    g.moveTo(x+r, y);
+    g.lineTo(x+w-r, y); g.arcTo(x+w, y, x+w, y+r, r);
+    g.lineTo(x+w, y+h-r); g.arcTo(x+w, y+h, x+w-r, y+h, r);
+    g.lineTo(x+r, y+h); g.arcTo(x, y+h, x, y+h-r, r);
+    g.lineTo(x, y+r); g.arcTo(x, y, x+r, y, r);
+    g.closePath();
+  }
+  function hexAlpha(hex, alpha){
+    var h = String(hex || "#000000").replace("#","");
+    if (h.length === 3) h = h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+    var r = parseInt(h.slice(0,2),16) || 0,
+        g = parseInt(h.slice(2,4),16) || 0,
+        b = parseInt(h.slice(4,6),16) || 0;
+    return "rgba(" + r + "," + g + "," + b + "," + alpha + ")";
+  }
 
-    // photo (or neutral placeholder)
-    if (state.photo){
+  /* Generic text layer: title and every body layer share this, so bg bar
+     (item 5) and vertical text (item 8) behave identically on both.
+     Horizontal: lines stack downward; align = left/center/right per line.
+     Vertical: each line becomes a column, columns run right -> left,
+     characters stack top -> bottom upright (punctuation and latin/digits
+     stay upright, one per cell); lineHeight = column spacing,
+     letterSpacing = vertical character gap, align = top/center/bottom
+     for shorter columns. The bg bar is ONE block behind the whole text
+     block (not per line), inside the same rotation. */
+  function drawTextLayer(o){
+    var lines = o.text.split("\n").map(function(t){return t.trim();})
+      .filter(function(t){return t.length>0;});
+    if (!lines.length || !o.visible) return null;
+    var fs = o.fontSize, lh = fs * o.lineHeight/100, ls = o.letterSpacing;
+    var font = fontById(o.fontId);
+    ctx.save();
+    ctx.font = font.weight + " " + fs + "px " + font.family;
+    function charsOf(l){ return Array.from ? Array.from(l) : l.split(""); }
+    var blockW, blockH, placements = []; // {ch, x, y} baseline, local centered coords
+    if (!o.vertical){
+      var widths = lines.map(function(l){
+        var cs = charsOf(l), w = 0;
+        cs.forEach(function(ch){ w += ctx.measureText(ch).width; });
+        return w + ls * Math.max(0, cs.length-1);
+      });
+      blockW = Math.max.apply(null, widths);
+      blockH = fs*0.85 + (lines.length-1)*lh + fs*0.18;
+      lines.forEach(function(l, li){
+        var x = o.align === "center" ? -widths[li]/2
+          : o.align === "right" ? blockW/2 - widths[li] : -blockW/2;
+        var y = -blockH/2 + fs*0.67 + li*lh;
+        charsOf(l).forEach(function(ch){
+          placements.push({ ch:ch, x:x, y:y, center:false });
+          x += ctx.measureText(ch).width + ls;
+        });
+      });
+    } else {
+      var cols = lines.map(charsOf);
+      var colHs = cols.map(function(cs){
+        return cs.length*fs + Math.max(0, cs.length-1)*ls;
+      });
+      blockW = fs + (cols.length-1)*lh;
+      blockH = Math.max.apply(null, colHs);
+      cols.forEach(function(cs, ci){
+        var cx = blockW/2 - fs/2 - ci*lh; // first line = rightmost column
+        var top = o.align === "left" ? -blockH/2
+          : o.align === "right" ? blockH/2 - colHs[ci] : -colHs[ci]/2;
+        cs.forEach(function(ch, j){
+          placements.push({ ch:ch, x:cx,
+            y: top + j*(fs+ls) + fs*0.85, center:true });
+        });
+      });
+    }
+    var rad = o.angle * Math.PI/180;
+    var cy = o.cy;
+    if (o.anchorTop){ // title: keep default-angle top anchoring as before
+      var refRad = DEFAULTS.titleAngle * Math.PI/180;
+      var bboxH = blockW*Math.abs(Math.sin(refRad)) + blockH*Math.abs(Math.cos(refRad));
+      cy = bboxH/2 + 34 + o.cy;
+    }
+    var hit = { cx:o.cx, cy:cy, hw:blockW/2, hh:blockH/2, rad:rad };
+    ctx.translate(o.cx, cy);
+    ctx.rotate(rad);
+    ctx.globalAlpha = o.opacity/100;
+    if (o.bgOn){
+      ctx.fillStyle = hexAlpha(o.bgColor, clamp(o.bgOpacity,0,100)/100);
+      roundRectPath(ctx, -blockW/2 - o.bgPadX, -blockH/2 - o.bgPadY,
+        blockW + o.bgPadX*2, blockH + o.bgPadY*2, o.bgRadius);
+      ctx.fill();
+    }
+    ctx.textBaseline = "alphabetic";
+    function setShadow(on){
+      if (on && o.shadow > 0){
+        ctx.shadowColor = "rgba(0,0,0," + Math.min(0.9, 0.12 + o.shadow*0.0078).toFixed(3) + ")";
+        ctx.shadowBlur = o.shadow * 0.55;
+        ctx.shadowOffsetX = o.shadow * 0.1;
+        ctx.shadowOffsetY = o.shadow * 0.24;
+      } else {
+        ctx.shadowColor = "rgba(0,0,0,0)"; ctx.shadowBlur = 0;
+        ctx.shadowOffsetX = 0; ctx.shadowOffsetY = 0;
+      }
+    }
+    function paint(mode){
+      placements.forEach(function(pl){
+        ctx.textAlign = pl.center ? "center" : "left";
+        if (mode === "stroke") ctx.strokeText(pl.ch, pl.x, pl.y);
+        else ctx.fillText(pl.ch, pl.x, pl.y);
+      });
+    }
+    if (o.strokeWidth > 0){
+      ctx.strokeStyle = o.strokeColor;
+      ctx.lineWidth = o.strokeWidth * 2;
+      ctx.lineJoin = "round"; ctx.miterLimit = 2;
+      setShadow(true); paint("stroke"); setShadow(false);
+    } else setShadow(true);
+    ctx.fillStyle = o.color;
+    paint("fill");
+    setShadow(false);
+    ctx.restore();
+    return hit;
+  }
+
+  function drawPhoto(){
+    if (state.photo && state.photoVisible === false){
+      ctx.fillStyle = "#d6d2cb";
+      ctx.fillRect(0,0,W,H);
+    } else if (state.photo){
       var iw = state.photo.naturalWidth, ih = state.photo.naturalHeight;
       var base = Math.max(W/iw, H/ih) * (state.photoScale/100);
       var dw = iw*base, dh = ih*base;
       ctx.fillStyle = "#22201d";
       ctx.fillRect(0,0,W,H);
-      ctx.drawImage(state.photo, (W-dw)/2 + state.photoX, (H-dh)/2 + state.photoY, dw, dh);
+      ctx.save();
+      // rotate about the photo center, then flip in its own axes, then draw
+      // centered: preview and export share this exact transform.
+      ctx.translate(W/2 + state.photoX, H/2 + state.photoY);
+      ctx.rotate(state.photoAngle * Math.PI/180);
+      ctx.scale(state.photoFlipX ? -1 : 1, state.photoFlipY ? -1 : 1);
+      if (state.photoBrightness !== 100 || state.photoContrast !== 100 ||
+          state.photoSaturate !== 100 || state.photoBlur > 0){
+        try {
+          ctx.filter = "brightness(" + state.photoBrightness + "%) contrast(" +
+            state.photoContrast + "%) saturate(" + state.photoSaturate +
+            "%) blur(" + state.photoBlur + "px)";
+        } catch (e) {}
+      }
+      ctx.drawImage(state.photo, -dw/2, -dh/2, dw, dh);
+      ctx.restore();
+      // gradient darkening + vignette are part of the photo layer
+      if (state.photoGradDark > 0){
+        var gr = state.photoGradAngle * Math.PI/180;
+        var gdx = Math.cos(gr), gdy = Math.sin(gr);
+        var gExt = Math.abs(gdx)*W + Math.abs(gdy)*H;
+        var sx = W/2 - gdx*gExt/2, sy = H/2 - gdy*gExt/2;
+        var ex = sx + gdx*gExt*(state.photoGradRange/100);
+        var ey = sy + gdy*gExt*(state.photoGradRange/100);
+        var grad = ctx.createLinearGradient(sx, sy, ex, ey);
+        grad.addColorStop(0, "rgba(0,0,0," + (state.photoGradDark/100*0.92).toFixed(3) + ")");
+        grad.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0,0,W,H);
+      }
+      if (state.photoVignette > 0){
+        var vr = Math.sqrt(W*W + H*H)/2;
+        var vg = ctx.createRadialGradient(W/2,H/2,vr*0.42, W/2,H/2,vr);
+        vg.addColorStop(0, "rgba(0,0,0,0)");
+        vg.addColorStop(1, "rgba(0,0,0," + (state.photoVignette/100*0.88).toFixed(3) + ")");
+        ctx.fillStyle = vg;
+        ctx.fillRect(0,0,W,H);
+      }
     } else {
       ctx.fillStyle = "#d6d2cb";
       ctx.fillRect(0,0,W,H);
@@ -880,33 +1482,16 @@
         ctx.beginPath(); ctx.moveTo(x,H); ctx.lineTo(x+H,0); ctx.stroke();
       }
     }
+  }
 
-    // slanted color block: at the default 26 degrees its bottom edge rises
-    // to the right. The block angle turns only the block; the title has its
-    // own independent rotation below. Its diagonal edge casts a shadow onto
-    // the photo (offset along the edge's downward normal) plus an optional
-    // keyline, so block and photo read as two separate layers like a
-    // printed album spread.
+  function drawBlock(){
+    ctx.save();
     var rad = state.blockAngle * Math.PI/180;
-    // The division line runs along direction d and the block fills the n
-    // side of it. Turning the angle a full circle swings the block around:
-    // 0 top, 90 left, 180 bottom, 270 right. Built from d/n vectors
-    // instead of tan(), so 90/270 don't blow up.
-    // state.slant is the block's share of the canvas (%), and the line is
-    // offset from the canvas center along -n by that share of the canvas
-    // extent projected onto n. So the share means the same thing at every
-    // angle: at 0/180 it is a share of the height, at 90/270 a share of
-    // the width (70% at 270 puts the line at x=324, block covering the
-    // right 70%), and it can go past 50:50 up to a full-canvas block.
-    // The old control pinned the line through (W/2, slant% of H), which at
-    // 270 degrees left the vertical line stuck at x=W/2 whatever the
-    // slider said. Default 57.5% at 26 degrees lands within ~3px of the
-    // old default line, so existing covers look unchanged.
     var dxv = Math.cos(rad), dyv = -Math.sin(rad);
     var nxv = -Math.sin(rad), nyv = -Math.cos(rad);
     var extent = Math.abs(nxv)*W + Math.abs(nyv)*H;
     var offset = (state.slant/100 - 0.5) * extent;
-    var cx0 = W/2 - nxv*offset, cy0 = H/2 - nyv*offset, L = 2200;
+    var cx0 = W/2 - nxv*offset, cy0 = H/2 - nyv*offset, L = Math.max(W,H)*1.6;
     if (state.edgeShadow > 0 && state.edgeShadowSize > 0){
       var edgeOffset = state.edgeShadowSize * 0.5;
       ctx.shadowColor = "rgba(0,0,0," + (state.edgeShadow/100*0.9).toFixed(3) + ")";
@@ -915,9 +1500,6 @@
       ctx.shadowOffsetY = -nyv * edgeOffset;
     }
     if (state.blockGradient){
-      // linear gradient anchored to the canvas (like a PS gradient overlay):
-      // block color -> second color along gradAngle (0 left->right,
-      // 90 top->down); gradPos/gradRange place and widen the blend band
       var gradRad = state.gradAngle * Math.PI/180;
       var gdx = Math.cos(gradRad), gdy = Math.sin(gradRad);
       var gExtent = Math.abs(gdx)*W + Math.abs(gdy)*H;
@@ -941,10 +1523,8 @@
     ctx.lineTo(cx0 - dxv*L + nxv*L, cy0 - dyv*L + nyv*L);
     ctx.closePath();
     ctx.fill();
-    ctx.shadowColor = "rgba(0,0,0,0)";
-    ctx.shadowBlur = 0;
-    ctx.shadowOffsetX = 0;
-    ctx.shadowOffsetY = 0;
+    ctx.shadowColor = "rgba(0,0,0,0)"; ctx.shadowBlur = 0;
+    ctx.shadowOffsetX = 0; ctx.shadowOffsetY = 0;
     if (state.edgeLine > 0){
       ctx.strokeStyle = edgeLineColorValue();
       ctx.lineWidth = state.edgeLine;
@@ -953,185 +1533,174 @@
       ctx.lineTo(cx0 + dxv*L, cy0 + dyv*L);
       ctx.stroke();
     }
+    ctx.restore();
+  }
 
-    // title: huge, rotated by its own titleAngle (default -26 degrees,
-    // parallel to the block's default edge) independently of the block
-    // angle; color / align / opacity / visibility adjustable exactly like
-    // the body layers. Draggable: titleX/titleY offset its center;
-    // titleHit records the box.
-    var lines = titleEl.value.split("\n").map(function(s){return s.trim();})
-      .filter(function(s){return s.length>0;});
-    titleHit = null;
-    if (lines.length && state.titleVisible){
-      var fs = state.fontSize, lh = fs * state.lineHeight/100;
-      var ls = state.letterSpacing;
-      var font = currentFont();
-      ctx.font = font.weight + " " + fs + "px " + font.family;
-      function charsOf(l){ return Array.from ? Array.from(l) : l.split(""); }
-      function lineWidth(l){
-        var cs = charsOf(l), w = 0;
-        cs.forEach(function(ch){ w += ctx.measureText(ch).width; });
-        return w + ls * Math.max(0, cs.length-1);
+  function shapePath(x){
+    var w = x.w, h = x.h;
+    ctx.beginPath();
+    if (x.shape === "ellipse"){
+      ctx.ellipse(0, 0, w/2, h/2, 0, 0, Math.PI*2);
+    } else if (x.shape === "rect"){
+      ctx.rect(-w/2, -h/2, w, h);
+    } else if (x.shape === "roundrect"){
+      roundRectPath(ctx, -w/2, -h/2, w, h, Math.min(w,h)*0.18);
+    } else if (x.shape === "triangle"){
+      ctx.moveTo(0, -h/2); ctx.lineTo(w/2, h/2); ctx.lineTo(-w/2, h/2);
+      ctx.closePath();
+    } else if (x.shape === "arrow"){
+      var sw = h*0.34, hw2 = h/2, head = Math.min(w*0.42, h*0.9);
+      ctx.moveTo(-w/2, -sw); ctx.lineTo(w/2-head, -sw); ctx.lineTo(w/2-head, -hw2);
+      ctx.lineTo(w/2, 0); ctx.lineTo(w/2-head, hw2); ctx.lineTo(w/2-head, sw);
+      ctx.lineTo(-w/2, sw); ctx.closePath();
+    } else if (x.shape === "star"){
+      for (var i=0;i<10;i++){
+        var r = (i%2===0) ? 0.5 : 0.21;
+        var a = -Math.PI/2 + i*Math.PI/5;
+        var px = Math.cos(a)*r*w, py = Math.sin(a)*r*h;
+        if (i===0) ctx.moveTo(px,py); else ctx.lineTo(px,py);
       }
-      var widths = lines.map(lineWidth);
-      var maxW = Math.max.apply(null, widths);
-      var blockH = fs*0.85 + (lines.length-1)*lh + fs*0.18;
-      var trad = state.titleAngle * Math.PI/180;
-      // Center is anchored from the default -26 degree bounding box, so
-      // changing the title angle rotates it in place around its center
-      // instead of also jumping up or down; at the default angle the
-      // layout is exactly as before.
-      var refRad = DEFAULTS.titleAngle * Math.PI/180;
-      var bboxH = maxW*Math.abs(Math.sin(refRad)) + blockH*Math.abs(Math.cos(refRad));
-      var cx = W/2 + state.titleX, cy = bboxH/2 + 34 + state.titleY;
-      titleHit = { cx:cx, cy:cy, hw:maxW/2, hh:blockH/2, rad:trad };
-      // local center of the text block (origin = first line baseline, left)
-      var lcx = maxW/2, lcy = ((lines.length-1)*lh - fs*0.67)/2;
-      var cos = Math.cos(trad), sin = Math.sin(trad);
-      var anchorX = cx - (lcx*cos - lcy*sin);
-      var anchorY = cy - (lcx*sin + lcy*cos);
-
-      ctx.translate(anchorX, anchorY);
-      ctx.rotate(trad);
-      ctx.globalAlpha = state.titleOpacity/100;
-      ctx.textAlign = "left";
-      ctx.textBaseline = "alphabetic";
-
-      function setShadow(on){
-        if (on && state.shadow > 0){
-          ctx.shadowColor = "rgba(0,0,0," + Math.min(0.9, 0.12 + state.shadow*0.0078).toFixed(3) + ")";
-          ctx.shadowBlur = state.shadow * 0.55;
-          ctx.shadowOffsetX = state.shadow * 0.1;
-          ctx.shadowOffsetY = state.shadow * 0.24;
-        } else {
-          ctx.shadowColor = "rgba(0,0,0,0)";
-          ctx.shadowBlur = 0;
-          ctx.shadowOffsetX = 0;
-          ctx.shadowOffsetY = 0;
-        }
-      }
-      function drawLine(l, li, mode){
-        var y = li*lh;
-        var x = state.titleAlign === "center" ? (maxW - widths[li])/2
-          : state.titleAlign === "right" ? maxW - widths[li] : 0;
-        charsOf(l).forEach(function(ch){
-          if (mode === "stroke") ctx.strokeText(ch, x, y);
-          else ctx.fillText(ch, x, y);
-          x += ctx.measureText(ch).width + ls;
-        });
-      }
-      if (state.strokeWidth > 0){
-        ctx.strokeStyle = strokeColorValue();
-        ctx.lineWidth = state.strokeWidth * 2;
-        ctx.lineJoin = "round";
-        ctx.miterLimit = 2;
-        setShadow(true);
-        lines.forEach(function(l,i){ drawLine(l, i, "stroke"); });
-        setShadow(false);
-      } else {
-        setShadow(true);
-      }
-      ctx.fillStyle = titleColorValue();
-      lines.forEach(function(l,i){ drawLine(l, i, "fill"); });
-      setShadow(false);
-      ctx.globalAlpha = 1;
+      ctx.closePath();
+    } else if (x.shape === "line"){
+      roundRectPath(ctx, -w/2, -h/2, w, h, h/2);
     }
-    // body text layers 1-4, above title/photo/block, below the logo
-    ctx.setTransform(1,0,0,1,0,0);
-    bodies.forEach(function(b, idx){
-      bodyHits[idx] = null;
-      if (!b.visible) return;
-      var blines = b.text.split("\n").map(function(s){return s.trim();})
-        .filter(function(s){return s.length>0;});
-      if (!blines.length) return;
-      var bfs = b.fontSize, blh = bfs * b.lineHeight/100, bls = b.letterSpacing;
-      var bfont = fontById(b.fontId);
-      ctx.save();
-      ctx.font = bfont.weight + " " + bfs + "px " + bfont.family;
-      function bChars(l){ return Array.from ? Array.from(l) : l.split(""); }
-      function bLineWidth(l){
-        var cs = bChars(l), w = 0;
-        cs.forEach(function(ch){ w += ctx.measureText(ch).width; });
-        return w + bls * Math.max(0, cs.length-1);
-      }
-      var widths = blines.map(bLineWidth);
-      var bMaxW = Math.max.apply(null, widths);
-      var bBlockH = bfs*0.85 + (blines.length-1)*blh + bfs*0.18;
-      var brad = b.angle * Math.PI/180;
-      bodyHits[idx] = { cx:b.x, cy:b.y, hw:bMaxW/2, hh:bBlockH/2, rad:brad };
-      ctx.translate(b.x, b.y);
-      ctx.rotate(brad);
-      ctx.globalAlpha = b.opacity/100;
-      ctx.textAlign = "left";
-      ctx.textBaseline = "alphabetic";
-      function bSetShadow(on){
-        if (on && b.shadow > 0){
-          ctx.shadowColor = "rgba(0,0,0," + Math.min(0.9, 0.12 + b.shadow*0.0078).toFixed(3) + ")";
-          ctx.shadowBlur = b.shadow * 0.5;
-          ctx.shadowOffsetX = b.shadow * 0.08;
-          ctx.shadowOffsetY = b.shadow * 0.2;
-        } else {
-          ctx.shadowColor = "rgba(0,0,0,0)";
-          ctx.shadowBlur = 0;
-          ctx.shadowOffsetX = 0;
-          ctx.shadowOffsetY = 0;
-        }
-      }
-      function bDrawLine(l, li, mode){
-        var startX = b.align === "left" ? -bMaxW/2
-          : b.align === "right" ? bMaxW/2 - widths[li]
-          : -widths[li]/2;
-        var y = -bBlockH/2 + bfs*0.67 + li*blh;
-        var x = startX;
-        bChars(l).forEach(function(ch){
-          if (mode === "stroke") ctx.strokeText(ch, x, y);
-          else ctx.fillText(ch, x, y);
-          x += ctx.measureText(ch).width + bls;
-        });
-      }
-      if (b.strokeWidth > 0){
-        ctx.strokeStyle = strokeColorById(b.strokeColorId, b.strokeCustomColor);
-        ctx.lineWidth = b.strokeWidth * 2;
+  }
+  function drawExtra(x){
+    extraHits[x.id] = null;
+    if (!x.visible) return;
+    if (x.type === "sticker" && !x.img) return;
+    ctx.save();
+    ctx.translate(x.x, x.y);
+    ctx.rotate(x.angle * Math.PI/180);
+    ctx.globalAlpha = clamp(x.opacity,0,100)/100;
+    if (x.type === "sticker"){
+      ctx.drawImage(x.img, -x.w/2, -x.h/2, x.w, x.h);
+    } else {
+      shapePath(x);
+      ctx.fillStyle = x.fill;
+      ctx.fill();
+      if (x.strokeWidth > 0){
+        ctx.strokeStyle = x.strokeColor;
+        ctx.lineWidth = x.strokeWidth;
         ctx.lineJoin = "round";
-        ctx.miterLimit = 2;
-        bSetShadow(true);
-        blines.forEach(function(l,i){ bDrawLine(l, i, "stroke"); });
-        bSetShadow(false);
-      } else {
-        bSetShadow(true);
+        ctx.stroke();
       }
-      ctx.fillStyle = bodyColorValue(b);
-      blines.forEach(function(l,i){ bDrawLine(l, i, "fill"); });
-      bSetShadow(false);
-      ctx.restore();
-    });
+    }
+    ctx.restore();
+    extraHits[x.id] = { cx:x.x, cy:x.y, hw:x.w/2, hh:x.h/2,
+                         rad:x.angle * Math.PI/180 };
+  }
 
-    // logo: topmost layer, with its own drop shadow following the PNG alpha
-    ctx.setTransform(1,0,0,1,0,0);
+  function drawLogo(){
     logoHit = null;
-    if (state.logo){
-      var lw = state.logoW;
-      var lh2 = lw * state.logo.naturalHeight / state.logo.naturalWidth;
-      logoHit = { cx:state.logoX, cy:state.logoY, hw:lw/2, hh:lh2/2 };
-      ctx.globalAlpha = state.logoOpacity/100;
-      if (state.logoShadow > 0){
-        ctx.shadowColor = "rgba(0,0,0," + (state.logoShadow/100*0.9).toFixed(3) + ")";
-        ctx.shadowBlur = state.logoShadowSize;
-        ctx.shadowOffsetX = state.logoShadowSize * 0.22;
-        ctx.shadowOffsetY = state.logoShadowSize * 0.45;
-      }
-      ctx.drawImage(logoSource(), state.logoX-lw/2, state.logoY-lh2/2, lw, lh2);
-      ctx.shadowColor = "rgba(0,0,0,0)";
-      ctx.shadowBlur = 0;
-      ctx.shadowOffsetX = 0;
-      ctx.shadowOffsetY = 0;
-      ctx.globalAlpha = 1;
+    if (!state.logo || state.logoVisible === false) return;
+    var lw = state.logoW;
+    var lh2 = lw * state.logo.naturalHeight / state.logo.naturalWidth;
+    logoHit = { cx:state.logoX, cy:state.logoY, hw:lw/2, hh:lh2/2,
+                rad:state.logoAngle * Math.PI/180 };
+    ctx.save();
+    ctx.translate(state.logoX, state.logoY);
+    ctx.rotate(state.logoAngle * Math.PI/180);
+    ctx.globalAlpha = state.logoOpacity/100;
+    if (state.logoShadow > 0){
+      ctx.shadowColor = "rgba(0,0,0," + (state.logoShadow/100*0.9).toFixed(3) + ")";
+      ctx.shadowBlur = state.logoShadowSize;
+      ctx.shadowOffsetX = state.logoShadowSize * 0.22;
+      ctx.shadowOffsetY = state.logoShadowSize * 0.45;
     }
+    ctx.drawImage(logoSource(), -lw/2, -lh2/2, lw, lh2);
+    ctx.restore();
+  }
+
+  function selectedHit(){
+    if (!selectedLayer) return null;
+    if (selectedLayer.kind === "title") return titleHit;
+    if (selectedLayer.kind === "logo") return logoHit;
+    if (selectedLayer.kind === "body"){
+      for (var i=0;i<bodies.length;i++)
+        if (bodies[i].id === selectedLayer.id) return bodyHits[i];
+      return null;
+    }
+    if (selectedLayer.kind === "extra") return extraHits[selectedLayer.id] || null;
+    return null;
+  }
+  function drawOverlay(){
+    if (suppressOverlay) return;
+    ctx.save();
+    ctx.strokeStyle = "#1559b5";
+    ctx.lineWidth = 3;
+    ctx.setLineDash([14,10]);
+    snapGuides.x.forEach(function(gx){
+      ctx.beginPath(); ctx.moveTo(gx,0); ctx.lineTo(gx,H); ctx.stroke();
+    });
+    snapGuides.y.forEach(function(gy){
+      ctx.beginPath(); ctx.moveTo(0,gy); ctx.lineTo(W,gy); ctx.stroke();
+    });
+    var hit = selectedHit();
+    if (hit){
+      ctx.translate(hit.cx, hit.cy);
+      ctx.rotate(hit.rad || 0);
+      ctx.strokeRect(-hit.hw-10, -hit.hh-10, hit.hw*2+20, hit.hh*2+20);
+    }
+    ctx.restore();
+  }
+
+  function draw(){
+    ctx.save();
+    ctx.setTransform(1,0,0,1,0,0);
+    ctx.clearRect(0,0,W,H);
+    drawPhoto(); // background, always bottom
+    titleHit = null; logoHit = null;
+    bodyHits = bodies.map(function(){ return null; });
+    normalizeLayerOrder().forEach(function(id){
+      if (id === "block"){ if (state.blockVisible !== false) drawBlock(); }
+      else if (id === "title"){
+        titleHit = drawTextLayer({
+          text:titleEl.value, visible:state.titleVisible,
+          fontId:state.fontId, fontSize:state.fontSize,
+          lineHeight:state.lineHeight, letterSpacing:state.letterSpacing,
+          align:state.titleAlign, color:titleColorValue(),
+          strokeColor:strokeColorValue(), strokeWidth:state.strokeWidth,
+          shadow:state.shadow, opacity:state.titleOpacity,
+          cx:W/2 + state.titleX, cy:state.titleY, anchorTop:true,
+          angle:state.titleAngle, vertical:state.titleVertical,
+          bgOn:state.titleBgOn, bgColor:state.titleBgColor,
+          bgOpacity:state.titleBgOpacity, bgPadX:state.titleBgPadX,
+          bgPadY:state.titleBgPadY, bgRadius:state.titleBgRadius
+        });
+      } else if (id === "logo") drawLogo();
+      else if (id.indexOf("body:") === 0){
+        var bid = id.slice(5);
+        for (var i=0;i<bodies.length;i++){
+          if (bodies[i].id !== bid) continue;
+          var b = bodies[i];
+          bodyHits[i] = drawTextLayer({
+            text:b.text, visible:b.visible, fontId:b.fontId,
+            fontSize:b.fontSize, lineHeight:b.lineHeight,
+            letterSpacing:b.letterSpacing, align:b.align,
+            color:bodyColorValue(b),
+            strokeColor:strokeColorById(b.strokeColorId, b.strokeCustomColor),
+            strokeWidth:b.strokeWidth, shadow:b.shadow, opacity:b.opacity,
+            cx:b.x, cy:b.y, angle:b.angle, vertical:b.vertical,
+            bgOn:b.bgOn, bgColor:b.bgColor, bgOpacity:b.bgOpacity,
+            bgPadX:b.bgPadX, bgPadY:b.bgPadY, bgRadius:b.bgRadius
+          });
+        }
+      } else if (id.indexOf("extra:") === 0){
+        var xid = id.slice(6);
+        for (var j=0;j<extras.length;j++)
+          if (extras[j].id === xid) drawExtra(extras[j]);
+      }
+    });
+    drawOverlay();
     ctx.restore();
     updateFileName();
     syncAngleNums();
+    if (typeof syncSelectionUI === "function") syncSelectionUI();
     scheduleSave();
+    if (typeof scheduleHistory === "function") scheduleHistory();
   }
+
 
   /* ---------- filename ---------- */
   function fileName(){
@@ -1401,17 +1970,21 @@
 
   /* ---------- body text layers: tabs + per-layer controls ---------- */
   var bodyTabBtns = [];
-  bodies.forEach(function(b, i){
-    var t = document.createElement("button");
-    t.type = "button"; t.className = "layer-tab"; t.setAttribute("role","tab");
-    t.setAttribute("aria-selected","false");
-    t.appendChild(document.createTextNode("正文 " + (i+1)));
-    var dot = document.createElement("span"); dot.className = "has-dot";
-    t.appendChild(dot);
-    t.addEventListener("click", function(){ selectBody(i); });
-    $("bodyTabs").appendChild(t);
-    bodyTabBtns.push(t);
-  });
+  function rebuildBodyTabs(){
+    $("bodyTabs").innerHTML = "";
+    bodyTabBtns = bodies.map(function(b, i){
+      var t = document.createElement("button");
+      t.type = "button"; t.className = "layer-tab"; t.setAttribute("role","tab");
+      t.setAttribute("aria-selected","false");
+      t.appendChild(document.createTextNode("正文 " + (i+1)));
+      var dot = document.createElement("span"); dot.className = "has-dot";
+      t.appendChild(dot);
+      t.addEventListener("click", function(){ selectBody(i); });
+      $("bodyTabs").appendChild(t);
+      return t;
+    });
+  }
+  rebuildBodyTabs();
 
   var bodyColorBtns = {}, bodyColorDots = {};
   BODY_COLORS.forEach(function(bc){
@@ -1681,6 +2254,21 @@
       syncButtons(); draw();
     });
 
+  addColorTools("titleBgColorRow", "标题底色条",
+    addCustomPicker("titleBgColorRow", "标题底色条", function(v){
+      state.titleBgColor = v; state.titleBgOn = true;
+      syncButtons(); draw();
+    }),
+    function(){ return state.titleBgColor; },
+    function(v){ state.titleBgColor = v; state.titleBgOn = true; syncButtons(); draw(); });
+  addColorTools("bodyBgColorRow", "正文底色条",
+    addCustomPicker("bodyBgColorRow", "正文底色条", function(v){
+      curBody().bgColor = v; curBody().bgOn = true;
+      syncBodyControls(); draw();
+    }),
+    function(){ return curBody().bgColor; },
+    function(v){ curBody().bgColor = v; curBody().bgOn = true; syncBodyControls(); draw(); });
+
   var BODY_SLIDERS = [
     { id:"bodyFontSize", prop:"fontSize", fmt:function(v){return Math.round(v)+" px";} },
     { id:"bodyX", prop:"x", fmt:function(v){
@@ -1693,7 +2281,11 @@
         return v===0 ? "无描边" : Math.round(v)+" px"; } },
     { id:"bodyShadow", prop:"shadow", fmt:function(v){
         return v===0 ? "无阴影" : Math.round(v)+"%"; } },
-    { id:"bodyOpacity", prop:"opacity", fmt:function(v){return Math.round(v)+"%";} }
+    { id:"bodyOpacity", prop:"opacity", fmt:function(v){return Math.round(v)+"%";} },
+    { id:"bodyBgOpacity", prop:"bgOpacity", fmt:function(v){return Math.round(v)+"%";} },
+    { id:"bodyBgPadX", prop:"bgPadX", fmt:function(v){return Math.round(v)+" px";} },
+    { id:"bodyBgPadY", prop:"bgPadY", fmt:function(v){return Math.round(v)+" px";} },
+    { id:"bodyBgRadius", prop:"bgRadius", fmt:function(v){return Math.round(v)+" px";} }
   ];
   BODY_SLIDERS.forEach(function(s){
     s.el = $(s.id); s.out = $(s.id+"Out");
@@ -1714,13 +2306,59 @@
     $("bodyTextLabel").textContent = "正文 " + (selectedBody+1) + " 文字（每行一句）";
     bodyColorPick.value = curBody().customColor;
     $("bodyVisibleBtn").textContent = curBody().visible ? "隐藏这一层" : "显示这一层";
+    $("bodyBgBtn").textContent = curBody().bgOn ? "关闭底色条" : "开启底色条";
+    $("bodyBgBtn").classList.toggle("active", !!curBody().bgOn);
+    $("bodyVerticalBtn").textContent = curBody().vertical ? "切换横排" : "切换竖排";
+    $("bodyVerticalBtn").classList.toggle("active", !!curBody().vertical);
+    $("bodyDeleteBtn").disabled = bodies.length <= 1;
     syncBodySliders();
     syncButtons();
   }
   function selectBody(i){
-    selectedBody = i;
+    selectedBody = clamp(i, 0, bodies.length-1);
+    selectedLayer = { kind:"body", id:curBody().id };
     syncBodyControls();
+    draw();
   }
+  $("bodyAddBtn").addEventListener("click", function(){
+    var b = bodyDefault(bodies.length);
+    b.y = clamp(b.y, 120, H-120);
+    bodies.push(b);
+    normalizeLayerOrder();
+    rebuildBodyTabs();
+    selectBody(bodies.length-1);
+  });
+  $("bodyCopyBtn").addEventListener("click", function(){ copyBody(selectedBody); });
+  function copyBody(i){
+    var src = bodies[i];
+    var b = JSON.parse(JSON.stringify(src));
+    b.id = "b" + (++bodyUid);
+    b.x += 36; b.y += 36;
+    bodies.splice(i+1, 0, b);
+    var o = normalizeLayerOrder();
+    o.splice(o.indexOf("body:"+b.id), 1);
+    o.splice(o.indexOf("body:"+src.id)+1, 0, "body:"+b.id);
+    rebuildBodyTabs();
+    selectBody(i+1);
+  }
+  $("bodyDeleteBtn").addEventListener("click", function(){ deleteBody(selectedBody); });
+  function deleteBody(i){
+    if (bodies.length <= 1) return;
+    var removed = bodies.splice(i, 1)[0];
+    state.layerOrder = normalizeLayerOrder().filter(function(id){
+      return id !== "body:"+removed.id;
+    });
+    rebuildBodyTabs();
+    selectBody(Math.min(i, bodies.length-1));
+  }
+  $("bodyBgBtn").addEventListener("click", function(){
+    curBody().bgOn = !curBody().bgOn;
+    syncBodyControls(); draw();
+  });
+  $("bodyVerticalBtn").addEventListener("click", function(){
+    curBody().vertical = !curBody().vertical;
+    syncBodyControls(); draw();
+  });
   $("bodyText").addEventListener("input", function(){
     curBody().text = $("bodyText").value;
     if (curBody().text.trim()) curBody().visible = true;
@@ -1736,11 +2374,293 @@
     syncBodyControls(); draw();
   });
   $("bodyResetBtn").addEventListener("click", function(){
-    var keepText = curBody().text;
+    var keepText = curBody().text, keepId = curBody().id;
     bodies[selectedBody] = bodyDefault(selectedBody);
     bodies[selectedBody].text = keepText;
+    bodies[selectedBody].id = keepId;
     syncBodyControls(); draw();
   });
+
+  /* ---------- sticker / shape layers (item 6) ---------- */
+  var SHAPE_LABELS = { ellipse:"圆", rect:"矩形", roundrect:"圆角矩形",
+    triangle:"三角形", arrow:"箭头", star:"星形", line:"分割线" };
+  function extraLabel(x, i){
+    return (x.type === "sticker" ? "贴纸" : (SHAPE_LABELS[x.shape] || "形状")) +
+      " " + (i+1);
+  }
+  function addExtra(x, selectIt){
+    extras.push(x);
+    normalizeLayerOrder(); // new layer lands just under the logo by default
+    if (selectIt !== false) selectExtra(x.id);
+    else { syncExtraTabs(); draw(); }
+    return x;
+  }
+  function selectExtra(id){
+    selectedExtraId = id;
+    selectedLayer = id ? { kind:"extra", id:id } : null;
+    syncExtraControls();
+    draw();
+  }
+  var extraTabBtns = [];
+  function syncExtraTabs(){
+    var box = $("extraTabs");
+    if (!box) return;
+    box.innerHTML = "";
+    extraTabBtns = extras.map(function(x, i){
+      var t = document.createElement("button");
+      t.type = "button"; t.className = "layer-tab"; t.setAttribute("role","tab");
+      t.textContent = extraLabel(x, i);
+      t.classList.toggle("active", x.id === selectedExtraId);
+      t.classList.toggle("is-hidden", !x.visible);
+      t.setAttribute("aria-selected", x.id === selectedExtraId ? "true" : "false");
+      t.addEventListener("click", function(){ selectExtra(x.id); });
+      box.appendChild(t);
+      return t;
+    });
+    $("extraInfo").textContent = extras.length
+      ? "共 " + extras.length + " 层。选中一层后在预览上拖动，或用下面控件精调；点预览上的贴纸/形状也能选中。"
+      : "还没有贴纸或形状。加了之后点下面的标签选中，在预览上点它也能选中。";
+  }
+  var EXTRA_SLIDERS = [
+    { id:"extraX", prop:"x", fmt:function(v){return Math.round(v)+" px";} },
+    { id:"extraY", prop:"y", fmt:function(v){return Math.round(v)+" px";} },
+    { id:"extraW", prop:"w", fmt:function(v){return Math.round(v)+" px";} },
+    { id:"extraH", prop:"h", fmt:function(v){return Math.round(v)+" px";} },
+    { id:"extraAngle", prop:"angle", fmt:function(v){return v+"°";} },
+    { id:"extraOpacity", prop:"opacity", fmt:function(v){return Math.round(v)+"%";} },
+    { id:"extraStrokeWidth", prop:"strokeWidth", fmt:function(v){
+        return v===0 ? "无描边" : Math.round(v)+" px"; } }
+  ];
+  EXTRA_SLIDERS.forEach(function(sl){
+    sl.el = $(sl.id); sl.out = $(sl.id+"Out");
+    sl.el.addEventListener("input", function(){
+      var x = curExtra(); if (!x) return;
+      x[sl.prop] = parseFloat(sl.el.value);
+      sl.out.textContent = sl.fmt(x[sl.prop]);
+      draw();
+    });
+  });
+  function syncExtraControls(){
+    var x = curExtra();
+    $("extraControls").hidden = !x;
+    syncExtraTabs();
+    if (!x) return;
+    EXTRA_SLIDERS.forEach(function(sl){
+      sl.el.value = x[sl.prop];
+      sl.out.textContent = sl.fmt(x[sl.prop]);
+    });
+    $("extraVisibleBtn").textContent = x.visible ? "隐藏这一层" : "显示这一层";
+    syncColorTools();
+  }
+  addColorTools("extraFillRow", "形状填充",
+    addCustomPicker("extraFillRow", "形状填充", function(v){
+      var x = curExtra(); if (!x) return;
+      x.fill = v; draw();
+    }),
+    function(){ var x = curExtra(); return x ? x.fill : "#D95D0E"; },
+    function(v){ var x = curExtra(); if (!x) return; x.fill = v; draw(); });
+  addColorTools("extraStrokeRow", "形状描边",
+    addCustomPicker("extraStrokeRow", "形状描边", function(v){
+      var x = curExtra(); if (!x) return;
+      x.strokeColor = v;
+      if (x.strokeWidth === 0){ x.strokeWidth = 8; syncExtraControls(); }
+      draw();
+    }),
+    function(){ var x = curExtra(); return x ? x.strokeColor : "#1b1a17"; },
+    function(v){
+      var x = curExtra(); if (!x) return;
+      x.strokeColor = v;
+      if (x.strokeWidth === 0){ x.strokeWidth = 8; syncExtraControls(); }
+      draw();
+    });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-add-shape]"), function(b){
+    b.addEventListener("click", function(){
+      var shape = b.getAttribute("data-add-shape");
+      var x = {
+        id:"x" + (++extraUid), type:"shape", shape:shape,
+        x:W/2, y:H/2, w: shape==="line" ? 520 : 320,
+        h: shape==="line" ? 14 : (shape==="arrow" ? 200 : 320),
+        angle:0, opacity:100, visible:true,
+        fill:blockColor(), strokeColor:"#1b1a17", strokeWidth:0,
+        name:"", dataUrl:""
+      };
+      addExtra(x);
+    });
+  });
+  function loadStickerFile(file, idx, total){
+    if (!file || !/^image\//.test(file.type)) return;
+    var url = URL.createObjectURL(file);
+    var img = new Image();
+    img.onload = function(){
+      var w = Math.min(420, img.naturalWidth);
+      var x = {
+        id:"x" + (++extraUid), type:"sticker", shape:"",
+        x:W/2 + idx*36, y:H/2 + idx*36, w:w,
+        h:Math.round(w * img.naturalHeight / img.naturalWidth),
+        angle:0, opacity:100, visible:true,
+        fill:"#D95D0E", strokeColor:"#1b1a17", strokeWidth:0,
+        name:file.name || "贴纸", img:img,
+        dataUrl:scaledDataUrl(img, 900, "image/png")
+      };
+      URL.revokeObjectURL(url);
+      addExtra(x, idx === total-1);
+      if (x.dataUrl.length > 1200000){
+        $("extraInfo").textContent = "提醒：这张贴纸图存档体积较大（约 " +
+          Math.round(x.dataUrl.length/1024) + "KB），自动存档可能存不下；" +
+          "存不下时下方存档状态会明说，导出 PNG 不受影响。";
+      }
+    };
+    img.onerror = function(){
+      URL.revokeObjectURL(url);
+      $("extraInfo").textContent = "这张贴纸图读不出来，换一张试试。";
+    };
+    img.src = url;
+  }
+  $("uploadStickerBtn").addEventListener("click", function(){ $("stickerInput").click(); });
+  $("stickerInput").addEventListener("change", function(){
+    var files = Array.prototype.slice.call($("stickerInput").files || []);
+    files.forEach(function(f, i){ loadStickerFile(f, i, files.length); });
+    $("stickerInput").value = "";
+  });
+  $("extraVisibleBtn").addEventListener("click", function(){
+    var x = curExtra(); if (!x) return;
+    x.visible = !x.visible; syncExtraControls(); draw();
+  });
+  $("extraCopyBtn").addEventListener("click", function(){
+    var x = curExtra(); if (x) copyExtra(x.id);
+  });
+  function copyExtra(id){
+    var src = null;
+    extras.forEach(function(x){ if (x.id===id) src = x; });
+    if (!src) return;
+    var b = {};
+    Object.keys(src).forEach(function(k){ b[k] = src[k]; }); // img shared by ref
+    b.id = "x" + (++extraUid);
+    b.x += 36; b.y += 36;
+    extras.splice(extras.indexOf(src)+1, 0, b);
+    var o = normalizeLayerOrder();
+    o.splice(o.indexOf("extra:"+b.id), 1);
+    o.splice(o.indexOf("extra:"+src.id)+1, 0, "extra:"+b.id);
+    selectExtra(b.id);
+  }
+  $("extraDeleteBtn").addEventListener("click", function(){
+    var x = curExtra(); if (x) deleteExtra(x.id);
+  });
+  function deleteExtra(id){
+    extras = extras.filter(function(x){ return x.id !== id; });
+    delete extraHits[id];
+    state.layerOrder = normalizeLayerOrder().filter(function(v){
+      return v !== "extra:"+id;
+    });
+    selectExtra(extras.length ? extras[extras.length-1].id : null);
+  }
+
+  /* ---------- layer order + align (items 2 & 9) ---------- */
+  function layerIdForTarget(target){
+    if (target === "block" || target === "title" || target === "logo") return target;
+    if (target === "body") return "body:" + curBody().id;
+    if (target === "extra") return selectedExtraId ? "extra:"+selectedExtraId : null;
+    return null;
+  }
+  function moveLayer(id, dir){
+    if (!id) return;
+    var o = normalizeLayerOrder();
+    var i = o.indexOf(id);
+    if (i < 0) return;
+    o.splice(i, 1);
+    if (dir === "up") o.splice(Math.min(o.length, i+1), 0, id);
+    else if (dir === "down") o.splice(Math.max(0, i-1), 0, id);
+    else if (dir === "top") o.push(id);
+    else if (dir === "bottom") o.unshift(id);
+    state.layerOrder = o;
+    draw();
+  }
+  function snapMarginVal(){
+    var v = parseFloat($("snapMargin").value);
+    return isNaN(v) ? 48 : clamp(v, 0, 400);
+  }
+  function bboxHalf(hit){
+    if (!hit) return { hw:0, hh:0 };
+    var c = Math.abs(Math.cos(hit.rad || 0)), s = Math.abs(Math.sin(hit.rad || 0));
+    return { hw:hit.hw*c + hit.hh*s, hh:hit.hw*s + hit.hh*c };
+  }
+  /* position accessors per target: get/set center in canvas coords */
+  function layerPos(target){
+    if (target === "title") return {
+      get:function(){ return { x:W/2+state.titleX,
+        y:titleHit ? titleHit.cy : H/2 }; },
+      set:function(x, y){
+        if (x !== null) sTitleX.set(clamp(Math.round(x - W/2), -W, W));
+        if (y !== null && titleHit)
+          sTitleY.set(clamp(Math.round(state.titleY + (y - titleHit.cy)), -H, H));
+      },
+      hit:function(){ return titleHit; }
+    };
+    if (target === "body") return {
+      get:function(){ return { x:curBody().x, y:curBody().y }; },
+      set:function(x, y){
+        if (x !== null) curBody().x = x;
+        if (y !== null) curBody().y = y;
+        syncBodySliders();
+      },
+      hit:function(){ return bodyHits[selectedBody]; }
+    };
+    if (target === "logo") return {
+      get:function(){ return { x:state.logoX, y:state.logoY }; },
+      set:function(x, y){
+        if (x !== null) sLogoX.set(x);
+        if (y !== null) sLogoY.set(y);
+      },
+      hit:function(){ return logoHit; }
+    };
+    if (target === "extra") return {
+      get:function(){ var x = curExtra(); return x ? {x:x.x,y:x.y} : {x:W/2,y:H/2}; },
+      set:function(x, y){
+        var e = curExtra(); if (!e) return;
+        if (x !== null) e.x = x;
+        if (y !== null) e.y = y;
+        syncExtraControls();
+      },
+      hit:function(){ return selectedExtraId ? extraHits[selectedExtraId] : null; }
+    };
+    return null;
+  }
+  function alignLayer(target, mode){
+    var pos = layerPos(target);
+    if (!pos) return;
+    var m = snapMarginVal(), half = bboxHalf(pos.hit()), c = pos.get();
+    if (mode === "centerX") pos.set(W/2, null);
+    else if (mode === "centerY") pos.set(null, H/2);
+    else if (mode === "left") pos.set(m + half.hw, null);
+    else if (mode === "right") pos.set(W - m - half.hw, null);
+    else if (mode === "top") pos.set(null, m + half.hh);
+    else if (mode === "bottom") pos.set(null, H - m - half.hh);
+    draw();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".layer-order-row"), function(row){
+    var target = row.getAttribute("data-layer-target");
+    Array.prototype.forEach.call(row.querySelectorAll("[data-order]"), function(b){
+      b.addEventListener("click", function(){
+        moveLayer(layerIdForTarget(target), b.getAttribute("data-order"));
+      });
+    });
+    if (target === "block") return; // block covers an area; align n/a
+    var alignRow = document.createElement("div");
+    alignRow.className = "stroke-row";
+    var lbl = document.createElement("span");
+    lbl.className = "s-lbl"; lbl.textContent = "对齐";
+    alignRow.appendChild(lbl);
+    [["centerX","水平居中"],["centerY","垂直居中"],["left","贴左"],
+     ["right","贴右"],["top","贴上"],["bottom","贴下"]].forEach(function(pair){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "stroke-btn"; b.textContent = pair[1];
+      b.addEventListener("click", function(){ alignLayer(target, pair[0]); });
+      alignRow.appendChild(b);
+    });
+    row.parentNode.insertBefore(alignRow, row.nextSibling);
+  });
+
+
 
   function syncButtons(){
     presetBtns.forEach(function(b,i){
@@ -1794,6 +2714,14 @@
       titleAlignBtns[a.id].setAttribute("aria-pressed", on ? "true" : "false");
     });
     $("titleVisibleBtn").textContent = state.titleVisible ? "隐藏标题" : "显示标题";
+    $("titleBgBtn").textContent = state.titleBgOn ? "关闭底色条" : "开启底色条";
+    $("titleBgBtn").classList.toggle("active", !!state.titleBgOn);
+    $("titleVerticalBtn").textContent = state.titleVertical ? "切换横排" : "切换竖排";
+    $("titleVerticalBtn").classList.toggle("active", !!state.titleVertical);
+    $("photoFlipXBtn").classList.toggle("active", !!state.photoFlipX);
+    $("photoFlipYBtn").classList.toggle("active", !!state.photoFlipY);
+    if (typeof syncExtraTabs === "function") syncExtraTabs();
+    if (bodyTabBtns.length !== bodies.length) rebuildBodyTabs();
     bodies.forEach(function(b, i){
       var t = bodyTabBtns[i];
       t.classList.toggle("active", i===selectedBody);
@@ -1923,6 +2851,16 @@
   var sTitleOpacity = bindSlider("titleOpacity","titleOpacity",function(v){
     return Math.round(v)+"%";
   });
+  var sTitleBgOpacity = bindSlider("titleBgOpacity","titleBgOpacity",function(v){return Math.round(v)+"%";});
+  var sTitleBgPadX = bindSlider("titleBgPadX","titleBgPadX",function(v){return Math.round(v)+" px";});
+  var sTitleBgPadY = bindSlider("titleBgPadY","titleBgPadY",function(v){return Math.round(v)+" px";});
+  var sTitleBgRadius = bindSlider("titleBgRadius","titleBgRadius",function(v){return Math.round(v)+" px";});
+  $("titleBgBtn").addEventListener("click", function(){
+    state.titleBgOn = !state.titleBgOn; syncButtons(); draw();
+  });
+  $("titleVerticalBtn").addEventListener("click", function(){
+    state.titleVertical = !state.titleVertical; syncButtons(); draw();
+  });
   var sScale = bindSlider("photoScale","photoScale",function(v){return Math.round(v)+"%";});
   var sX = bindSlider("photoX","photoX",function(v){return Math.round(v)+" px";});
   var sY = bindSlider("photoY","photoY",function(v){return Math.round(v)+" px";});
@@ -1957,8 +2895,32 @@
     refreshGradientColor();
     syncButtons(); draw();
   });
+  var sPhotoAngle = bindSlider("photoAngle","photoAngle",function(v){return v+"°";});
+  Array.prototype.forEach.call(document.querySelectorAll("[data-photo-angle]"), function(b){
+    b.addEventListener("click", function(){
+      sPhotoAngle.set(parseFloat(b.getAttribute("data-photo-angle"))); draw();
+    });
+  });
+  $("photoFlipXBtn").addEventListener("click", function(){
+    state.photoFlipX = !state.photoFlipX; syncButtons(); draw();
+  });
+  $("photoFlipYBtn").addEventListener("click", function(){
+    state.photoFlipY = !state.photoFlipY; syncButtons(); draw();
+  });
+  var sPhotoBrightness = bindSlider("photoBrightness","photoBrightness",function(v){return Math.round(v)+"%";});
+  var sPhotoContrast = bindSlider("photoContrast","photoContrast",function(v){return Math.round(v)+"%";});
+  var sPhotoSaturate = bindSlider("photoSaturate","photoSaturate",function(v){return Math.round(v)+"%";});
+  var sPhotoBlur = bindSlider("photoBlur","photoBlur",function(v){return v+" px";});
+  var sPhotoVignette = bindSlider("photoVignette","photoVignette",function(v){return v===0?"无暗角":Math.round(v)+"%";});
+  var sPhotoGradDark = bindSlider("photoGradDark","photoGradDark",function(v){return v===0?"关":Math.round(v)+"%";});
+  var sPhotoGradAngle = bindSlider("photoGradAngle","photoGradAngle",function(v){return Math.round(v)+"°";});
+  var sPhotoGradRange = bindSlider("photoGradRange","photoGradRange",function(v){return Math.round(v)+"%";});
   $("resetPhoto").addEventListener("click", function(){
-    sScale.set(100); sX.set(0); sY.set(0); draw();
+    sScale.set(100); sX.set(0); sY.set(0); sPhotoAngle.set(0);
+    state.photoFlipX = false; state.photoFlipY = false;
+    sPhotoBrightness.set(100); sPhotoContrast.set(100); sPhotoSaturate.set(100);
+    sPhotoBlur.set(0); sPhotoVignette.set(0); sPhotoGradDark.set(0);
+    syncButtons(); draw();
   });
 
   /* ---------- logo: a free-floating layer over the whole canvas ---------- */
@@ -1975,6 +2937,12 @@
   });
   var sLogoShadowSize = bindSlider("logoShadowSize","logoShadowSize",function(v){
     return Math.round(v)+" px";
+  });
+  var sLogoAngle = bindSlider("logoAngle","logoAngle",function(v){return v+"°";});
+  Array.prototype.forEach.call(document.querySelectorAll("[data-logo-angle]"), function(b){
+    b.addEventListener("click", function(){
+      sLogoAngle.set(parseFloat(b.getAttribute("data-logo-angle"))); draw();
+    });
   });
 
   var LOGO_TINTS = [
@@ -2067,7 +3035,7 @@
   $("resetLogo").addEventListener("click", function(){
     sLogoX.set(W/2); sLogoY.set(H/2);
     sLogoSize.set(360); sLogoOpacity.set(100);
-    sLogoShadow.set(65); sLogoShadowSize.set(36);
+    sLogoShadow.set(65); sLogoShadowSize.set(36); sLogoAngle.set(0);
     draw();
   });
   // dropping an image on the logo card loads it as the logo, not the photo
@@ -2090,7 +3058,7 @@
     state.photo = img; state.photoUrl = dataUrl || "";
     state.photoName = name;
     state.photoData = dataUrl || "";
-    if (resetPos){ sScale.set(100); sX.set(0); sY.set(0); }
+    if (resetPos){ sScale.set(100); sX.set(0); sY.set(0); sPhotoAngle.set(0); state.photoFlipX=false; state.photoFlipY=false; }
     canvas.classList.remove("no-photo");
     $("dropHint").hidden = true;
     $("removePhoto").hidden = false;
@@ -2178,53 +3146,107 @@
       k:W/rect.width
     };
   }
-  function hitTitle(p){
-    if (!titleHit) return false;
-    var dx = p.x - titleHit.cx, dy = p.y - titleHit.cy;
-    var cos = Math.cos(titleHit.rad), sin = Math.sin(titleHit.rad);
+  function hitBox(hit, p, pad){
+    if (!hit) return false;
+    var dx = p.x - hit.cx, dy = p.y - hit.cy;
+    var cos = Math.cos(hit.rad || 0), sin = Math.sin(hit.rad || 0);
     var lx = dx*cos + dy*sin, ly = -dx*sin + dy*cos;
-    return Math.abs(lx) <= titleHit.hw + 36 && Math.abs(ly) <= titleHit.hh + 36;
+    return Math.abs(lx) <= hit.hw + pad && Math.abs(ly) <= hit.hh + pad;
   }
-  function hitLogo(p){
-    if (!logoHit) return false;
-    return Math.abs(p.x-logoHit.cx) <= logoHit.hw + 24 &&
-           Math.abs(p.y-logoHit.cy) <= logoHit.hh + 24;
+  function hitTitle(p){ return hitBox(titleHit, p, 36); }
+  function hitLogo(p){ return hitBox(logoHit, p, 24); }
+  function blockContains(p){
+    if (state.blockVisible === false || state.slant <= 0) return false;
+    var rad = state.blockAngle * Math.PI/180;
+    var nxv = -Math.sin(rad), nyv = -Math.cos(rad);
+    var extent = Math.abs(nxv)*W + Math.abs(nyv)*H;
+    var offset = (state.slant/100 - 0.5) * extent;
+    var cx0 = W/2 - nxv*offset, cy0 = H/2 - nyv*offset;
+    return (p.x - cx0)*nxv + (p.y - cy0)*nyv >= 0;
   }
-  function hitBody(p){
-    for (var i=bodies.length-1; i>=0; i--){
-      var h = bodyHits[i];
-      if (!h) continue;
-      var dx = p.x - h.cx, dy = p.y - h.cy;
-      var cos = Math.cos(h.rad), sin = Math.sin(h.rad);
-      var lx = dx*cos + dy*sin, ly = -dx*sin + dy*cos;
-      if (Math.abs(lx) <= h.hw + 28 && Math.abs(ly) <= h.hh + 28) return i;
+  /* topmost layer under the point, honoring the stacking order */
+  function hitLayer(p){
+    var o = normalizeLayerOrder();
+    for (var i=o.length-1; i>=0; i--){
+      var id = o[i];
+      if (id === "logo" && hitLogo(p)) return { kind:"logo" };
+      else if (id === "title" && hitTitle(p)) return { kind:"title" };
+      else if (id.indexOf("body:") === 0){
+        for (var j=0;j<bodies.length;j++)
+          if (bodies[j].id === id.slice(5) && hitBox(bodyHits[j], p, 28))
+            return { kind:"body", idx:j, id:bodies[j].id };
+      } else if (id.indexOf("extra:") === 0){
+        var xid = id.slice(6);
+        if (hitBox(extraHits[xid], p, 20)) return { kind:"extra", id:xid };
+      } else if (id === "block" && blockContains(p)){
+        return { kind:"block" };
+      }
     }
-    return -1;
+    return null;
+  }
+  /* snap a proposed center to canvas center / edges / safe margin (item 9).
+     Threshold 14 canvas px: firm enough to catch, not sticky. */
+  function snapCenter(cx, cy, hit){
+    snapGuides = { x:[], y:[] };
+    if (!$("snapToggle").checked) return { x:cx, y:cy };
+    var m = snapMarginVal(), half = bboxHalf(hit), T = 14;
+    var xTargets = [
+      { at:W/2, guide:W/2 },
+      { at:m + half.hw, guide:m },
+      { at:W - m - half.hw, guide:W-m }
+    ];
+    var yTargets = [
+      { at:H/2, guide:H/2 },
+      { at:m + half.hh, guide:m },
+      { at:H - m - half.hh, guide:H-m }
+    ];
+    xTargets.forEach(function(t){
+      if (Math.abs(cx - t.at) <= T){ cx = t.at; snapGuides.x.push(t.guide); }
+    });
+    yTargets.forEach(function(t){
+      if (Math.abs(cy - t.at) <= T){ cy = t.at; snapGuides.y.push(t.guide); }
+    });
+    return { x:cx, y:cy };
   }
   canvas.addEventListener("pointerdown", function(e){
     var p = canvasPoint(e);
-    var bi = hitBody(p);
-    if (hitLogo(p)){
+    var hit = hitLayer(p);
+    if (hit && hit.kind === "logo"){
+      selectedLayer = { kind:"logo" };
       dragging = { mode:"logo", x:e.clientX, y:e.clientY, ox:state.logoX, oy:state.logoY };
-    } else if (bi >= 0){
-      selectBody(bi);
-      dragging = { mode:"body", idx:bi, x:e.clientX, y:e.clientY,
-                   ox:bodies[bi].x, oy:bodies[bi].y };
-    } else if (hitTitle(p)){
-      dragging = { mode:"title", x:e.clientX, y:e.clientY, ox:state.titleX, oy:state.titleY };
-    } else if (state.photo){
+    } else if (hit && hit.kind === "extra"){
+      selectExtra(hit.id);
+      var ex = curExtra();
+      dragging = { mode:"extra", id:hit.id, x:e.clientX, y:e.clientY, ox:ex.x, oy:ex.y };
+    } else if (hit && hit.kind === "body"){
+      selectBody(hit.idx);
+      dragging = { mode:"body", idx:hit.idx, x:e.clientX, y:e.clientY,
+                   ox:bodies[hit.idx].x, oy:bodies[hit.idx].y };
+    } else if (hit && hit.kind === "title"){
+      selectedLayer = { kind:"title" };
+      dragging = { mode:"title", x:e.clientX, y:e.clientY, ox:state.titleX, oy:state.titleY,
+                   ocy:titleHit ? titleHit.cy : H/2 };
+    } else if (hit && hit.kind === "block"){
+      selectedLayer = { kind:"block" };
+      draw();
+      return;
+    } else if (state.photo && state.photoVisible !== false){
+      selectedLayer = { kind:"photo" };
       dragging = { mode:"photo", x:e.clientX, y:e.clientY, ox:state.photoX, oy:state.photoY };
     } else {
+      selectedLayer = null;
+      draw();
       return;
     }
     canvas.setPointerCapture(e.pointerId);
     e.preventDefault();
+    draw();
   });
   canvas.addEventListener("pointermove", function(e){
     if (!dragging){
       if (e.pointerType === "mouse"){
         var hp = canvasPoint(e);
-        canvas.style.cursor = (hitLogo(hp) || hitBody(hp) >= 0 || hitTitle(hp)) ? "move"
+        canvas.style.cursor = hitLayer(hp) ? "move"
           : (state.photo ? "grab" : "default");
       }
       return;
@@ -2234,26 +3256,115 @@
     var nx = Math.round(dragging.ox + (e.clientX-dragging.x)*k);
     var ny = Math.round(dragging.oy + (e.clientY-dragging.y)*k);
     if (dragging.mode === "logo"){
-      // free over the whole canvas, and past its edges for bleed
-      sLogoX.set(clamp(nx, -W/2, W*1.5));
-      sLogoY.set(clamp(ny, -H/2, H*1.5));
+      var sl = snapCenter(nx, ny, logoHit);
+      sLogoX.set(clamp(sl.x, -W/2, W*1.5));
+      sLogoY.set(clamp(sl.y, -H/2, H*1.5));
+    } else if (dragging.mode === "extra"){
+      var ex2 = null;
+      extras.forEach(function(x){ if (x.id===dragging.id) ex2 = x; });
+      if (ex2){
+        var se = snapCenter(nx, ny, extraHits[dragging.id]);
+        ex2.x = clamp(se.x, -W/2, W*1.5);
+        ex2.y = clamp(se.y, -H/2, H*1.5);
+        syncExtraControls();
+      }
     } else if (dragging.mode === "body"){
-      bodies[dragging.idx].x = clamp(nx, -W/2, W*1.5);
-      bodies[dragging.idx].y = clamp(ny, -H/4, H*1.25);
+      var sb = snapCenter(nx, ny, bodyHits[dragging.idx]);
+      bodies[dragging.idx].x = clamp(sb.x, -W/2, W*1.5);
+      bodies[dragging.idx].y = clamp(sb.y, -H/4, H*1.25);
       if (dragging.idx === selectedBody) syncBodySliders();
     } else if (dragging.mode === "title"){
-      sTitleX.set(clamp(nx, -540, 540));
-      sTitleY.set(clamp(ny, -720, 720));
+      // titleX/titleY are offsets; snap its center, convert back
+      var tcx = W/2 + nx, tcy = dragging.ocy + (ny - dragging.oy);
+      var st2 = snapCenter(tcx, tcy, titleHit);
+      sTitleX.set(clamp(Math.round(st2.x - W/2), -W, W));
+      sTitleY.set(clamp(Math.round(dragging.oy + (st2.y - dragging.ocy)), -H, H));
     } else {
+      snapGuides = { x:[], y:[] };
       sX.set(clamp(nx, -700, 700));
       sY.set(clamp(ny, -700, 700));
     }
     draw();
   });
   ["pointerup","pointercancel"].forEach(function(ev){
-    canvas.addEventListener(ev, function(){ dragging = null; });
+    canvas.addEventListener(ev, function(){
+      dragging = null;
+      snapGuides = { x:[], y:[] };
+      draw();
+    });
   });
 
+  /* keyboard (item 10): never while typing in a field */
+  function isTypingTarget(t){
+    return t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" ||
+      t.tagName === "SELECT" || t.isContentEditable);
+  }
+  function nudgeSelected(dx, dy){
+    if (!selectedLayer) return;
+    var k = selectedLayer.kind;
+    if (k === "photo"){ sX.set(clamp(state.photoX+dx,-700,700)); sY.set(clamp(state.photoY+dy,-700,700)); }
+    else if (k === "title"){ sTitleX.set(clamp(state.titleX+dx,-W,W)); sTitleY.set(clamp(state.titleY+dy,-H,H)); }
+    else if (k === "logo"){ sLogoX.set(state.logoX+dx); sLogoY.set(state.logoY+dy); }
+    else if (k === "body"){
+      for (var i=0;i<bodies.length;i++) if (bodies[i].id===selectedLayer.id){
+        bodies[i].x += dx; bodies[i].y += dy;
+        if (i === selectedBody) syncBodySliders();
+      }
+    } else if (k === "extra"){
+      var x = curExtra();
+      if (x && x.id === selectedLayer.id){ x.x += dx; x.y += dy; syncExtraControls(); }
+    } else return;
+    draw();
+  }
+  document.addEventListener("keydown", function(e){
+    if (isTypingTarget(e.target)){
+      if (e.key === "Escape") e.target.blur();
+      return;
+    }
+    var mod = e.ctrlKey || e.metaKey;
+    if (mod && (e.key === "z" || e.key === "Z")){
+      e.preventDefault();
+      if (e.shiftKey) redo(); else undo();
+      return;
+    }
+    if (mod && (e.key === "y" || e.key === "Y")){
+      e.preventDefault(); redo(); return;
+    }
+    if (mod && (e.key === "d" || e.key === "D")){
+      if (selectedLayer && selectedLayer.kind === "body"){
+        e.preventDefault(); copyBody(selectedBody);
+      } else if (selectedLayer && selectedLayer.kind === "extra"){
+        e.preventDefault(); copyExtra(selectedLayer.id);
+      }
+      return;
+    }
+    if (e.key === "Escape"){
+      selectedLayer = null; draw(); return;
+    }
+    if ((e.key === "Delete" || e.key === "Backspace") && selectedLayer){
+      if (selectedLayer.kind === "body" && bodies.length > 1){
+        e.preventDefault(); deleteBody(selectedBody);
+      } else if (selectedLayer.kind === "extra"){
+        e.preventDefault(); deleteExtra(selectedLayer.id);
+      }
+      return;
+    }
+    var step = e.shiftKey ? 20 : 2;
+    if (e.key === "ArrowLeft"){ e.preventDefault(); nudgeSelected(-step, 0); }
+    else if (e.key === "ArrowRight"){ e.preventDefault(); nudgeSelected(step, 0); }
+    else if (e.key === "ArrowUp"){ e.preventDefault(); nudgeSelected(0, -step); }
+    else if (e.key === "ArrowDown"){ e.preventDefault(); nudgeSelected(0, step); }
+  });
+  /* panel interaction selects the matching layer too */
+  [["h-title","title"],["h-logo","logo"],["h-photo","photo"],["h-col","block"]]
+    .forEach(function(pair){
+      var h = $(pair[0]);
+      if (!h) return;
+      var card = h.closest ? h.closest("section") : null;
+      if (card) card.addEventListener("focusin", function(){
+        selectedLayer = { kind:pair[1] }; draw();
+      });
+    });
 
   /* ---------- angle number inputs (body / title / block) ---------- */
   var angleSyncers = [];
@@ -2287,6 +3398,18 @@
   bindAngleNum("blockAngleNum",
     function(){ return state.blockAngle; },
     function(v){ sBlockAngle.set(v); draw(); });
+  bindAngleNum("logoAngleNum",
+    function(){ return state.logoAngle; },
+    function(v){ sLogoAngle.set(v); draw(); });
+  bindAngleNum("photoAngleNum",
+    function(){ return state.photoAngle; },
+    function(v){ sPhotoAngle.set(v); draw(); });
+  bindAngleNum("photoGradAngleNum",
+    function(){ return state.photoGradAngle; },
+    function(v){ sPhotoGradAngle.set(v); draw(); });
+  bindAngleNum("extraAngleNum",
+    function(){ var x = curExtra(); return x ? x.angle : 0; },
+    function(v){ var x = curExtra(); if (!x) return; x.angle = v; syncExtraControls(); draw(); });
   Array.prototype.forEach.call(document.querySelectorAll("[data-body-angle]"), function(b){
     b.addEventListener("click", function(){
       curBody().angle = parseFloat(b.getAttribute("data-body-angle"));
@@ -2309,20 +3432,35 @@
     "edgeLine","titleX","titleY","lineHeight","letterSpacing","strokeWidth","shadow",
     "titleColorId","titleCustomColor","titleAlign","titleOpacity","titleVisible",
     "photoScale","photoX","photoY","logoTint","logoX","logoY","logoW","logoOpacity",
-    "logoShadow","logoShadowSize"];
+    "logoShadow","logoShadowSize","logoAngle","photoAngle","photoFlipX","photoFlipY",
+    "photoBrightness","photoContrast","photoSaturate","photoBlur","photoVignette",
+    "photoGradDark","photoGradAngle","photoGradRange",
+    "titleBgOn","titleBgColor","titleBgOpacity","titleBgPadX","titleBgPadY",
+    "titleBgRadius","titleVertical","canvasW","canvasH",
+    "photoVisible","blockVisible","logoVisible","layerOrder"];
   function saveStatus(text){ var el = $("saveStatus"); if (el) el.textContent = text; }
   function clockText(t){
     var d = new Date(t);
     function pad(n){ return (n < 10 ? "0" : "") + n; }
     return pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds());
   }
-  function collectSave(withPhoto, withLogo, withFonts){
+  function serializeExtras(withStickerData){
+    return extras.map(function(x){
+      var o = {};
+      Object.keys(x).forEach(function(k){ if (k !== "img") o[k] = x[k]; });
+      if (!withStickerData) o.dataUrl = "";
+      return o;
+    });
+  }
+  function collectSave(withPhoto, withLogo, withFonts, withStickers){
     var st = {};
     SAVE_STATE_KEYS.forEach(function(k){ st[k] = state[k]; });
     return {
       v:1, savedAt:Date.now(), title:titleEl.value,
       selectedBody:selectedBody, savedColors:savedColors,
+      selectedExtraId:selectedExtraId,
       state:st, bodies:bodies,
+      extras:serializeExtras(withStickers !== false),
       photo:(withPhoto && state.photoData)
         ? { name:state.photoName, dataUrl:state.photoData } : null,
       logo:(withLogo && state.logoData)
@@ -2333,14 +3471,15 @@
   function saveNow(){
     if (!saveEnabled || saveSuspended) return;
     var attempts = [
-      { p:true,  l:true,  f:true,  note:"" },
-      { p:false, l:true,  f:true,  note:"（照片太大没存下，刷新后需重新上传照片，排版都在）" },
-      { p:false, l:true,  f:false, note:"（照片和上传字体太大没存下，排版都在）" },
-      { p:false, l:false, f:false, note:"（照片、Logo、上传字体太大没存下，排版都在）" }
+      { p:true,  l:true,  f:true,  x:true,  note:"" },
+      { p:false, l:true,  f:true,  x:true,  note:"（照片太大没存下，刷新后需重新上传照片，排版都在）" },
+      { p:false, l:true,  f:false, x:true,  note:"（照片和上传字体太大没存下，排版都在）" },
+      { p:false, l:false, f:false, x:true,  note:"（照片、Logo、上传字体太大没存下，排版都在）" },
+      { p:false, l:false, f:false, x:false, note:"（照片、Logo、上传字体、贴纸图太大没存下，形状和排版都在；贴纸刷新后需重新上传）" }
     ];
     for (var i=0;i<attempts.length;i++){
       try {
-        var data = collectSave(attempts[i].p, attempts[i].l, attempts[i].f);
+        var data = collectSave(attempts[i].p, attempts[i].l, attempts[i].f, attempts[i].x);
         localStorage.setItem(SAVE_KEY, JSON.stringify(data));
         saveStatus("已自动存档 " + clockText(data.savedAt) +
           " · 刷新回来还在" + attempts[i].note);
@@ -2380,6 +3519,150 @@
     saveSuspended = true;
     saveStatus("存档已清除，刷新后回到默认排版；继续排版会重新自动存档");
   });
+
+  /* ---------- canvas ratio (item 12) ---------- */
+  function rebuildExportSizes(){
+    var sel = $("exportSize");
+    var cur = sel.value;
+    sel.innerHTML = "";
+    [[W,H,"画布尺寸"],[Math.round(W*1.5),Math.round(H*1.5),"1.5 倍高清"],
+     [Math.round(W*0.75),Math.round(H*0.75),"0.75 倍小图"]].forEach(function(o){
+      var opt = document.createElement("option");
+      opt.value = o[0] + "x" + o[1];
+      opt.textContent = o[0] + " × " + o[1] + "（" + o[2] + "）";
+      sel.appendChild(opt);
+    });
+    sel.value = cur;
+    if (!sel.value) sel.selectedIndex = 0;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-export]"), function(b){
+      b.textContent = "导出 " + exportFormatLabel() + "（" + W + " × " + H + "）";
+    });
+    var sizeEl = document.querySelector(".export-meta .size");
+    if (sizeEl) sizeEl.textContent = "导出尺寸 " + W + " × " + H;
+  }
+  function exportFormatLabel(){
+    var f = $("exportFormat") ? $("exportFormat").value : "png";
+    return f === "jpeg" ? "JPG" : f === "webp" ? "WebP" : "PNG";
+  }
+  function setCanvasSize(nw, nh, scaleLayers){
+    nw = clamp(Math.round(nw) || 1080, 200, 4000);
+    nh = clamp(Math.round(nh) || 1440, 200, 4000);
+    if (scaleLayers && (nw !== W || nh !== H)){
+      var sx = nw / W, sy = nh / H;
+      state.titleX = Math.round(state.titleX * sx);
+      state.titleY = Math.round(state.titleY * sy);
+      state.fontSize = Math.round(state.fontSize * sx);
+      state.photoX = Math.round(state.photoX * sx);
+      state.photoY = Math.round(state.photoY * sy);
+      state.logoX = Math.round(state.logoX * sx);
+      state.logoY = Math.round(state.logoY * sy);
+      state.logoW = Math.round(state.logoW * sx);
+      bodies.forEach(function(b){
+        b.x = Math.round(b.x * sx); b.y = Math.round(b.y * sy);
+        b.fontSize = Math.round(b.fontSize * sx);
+      });
+      extras.forEach(function(x){
+        x.x = Math.round(x.x * sx); x.y = Math.round(x.y * sy);
+        x.w = Math.round(x.w * sx); x.h = Math.round(x.h * sy);
+      });
+    }
+    W = nw; H = nh;
+    state.canvasW = nw; state.canvasH = nh;
+    canvas.width = nw; canvas.height = nh;
+    var ratioSel = $("canvasRatio");
+    var key = nw + "x" + nh, known = false;
+    Array.prototype.forEach.call(ratioSel.options, function(o){
+      if (o.value === key) known = true;
+    });
+    ratioSel.value = known ? key : "custom";
+    $("customSizeRow").hidden = ratioSel.value !== "custom";
+    $("customW").value = nw; $("customH").value = nh;
+    rebuildExportSizes();
+  }
+  $("canvasRatio").addEventListener("change", function(){
+    var v = $("canvasRatio").value;
+    if (v === "custom"){ $("customSizeRow").hidden = false; return; }
+    var parts = v.split("x");
+    setCanvasSize(parseInt(parts[0],10), parseInt(parts[1],10), true);
+    syncAllControls();
+    draw();
+  });
+  $("customSizeApply").addEventListener("click", function(){
+    setCanvasSize(parseFloat($("customW").value), parseFloat($("customH").value), true);
+    syncAllControls();
+    draw();
+  });
+  $("exportFormat").addEventListener("change", function(){
+    var f = $("exportFormat").value;
+    $("exportQualityRow").hidden = f === "png";
+    $("exportBgRow").hidden = f !== "jpeg";
+    rebuildExportSizes();
+  });
+  $("exportQuality").addEventListener("input", function(){
+    $("exportQualityOut").textContent = $("exportQuality").value + "%";
+  });
+
+  /* push every state value back into the controls (restore / undo) */
+  function syncPhotoLogoUI(){
+    var hasPhoto = !!state.photo, hasLogo = !!state.logo;
+    canvas.classList.toggle("no-photo", !hasPhoto);
+    $("dropHint").hidden = hasPhoto;
+    $("removePhoto").hidden = !hasPhoto;
+    $("exportWarn").hidden = hasPhoto;
+    $("previewStatus").textContent = hasPhoto
+      ? "已载入照片，标题、正文、Logo、贴纸、照片都能拖"
+      : "未上传照片，下半部是占位色";
+    $("photoInfo").textContent = hasPhoto
+      ? state.photoName + "（" + state.photo.naturalWidth + " × " +
+        state.photo.naturalHeight + "）。在预览上拖动，或用下面滑杆缩放、偏移。"
+      : "还没有照片。也可以把图片拖到预览上，或复制图片后在这里粘贴（⌘V）。";
+    $("removeLogo").hidden = !hasLogo;
+    $("logoInfo").textContent = hasLogo
+      ? state.logoName + "（" + state.logo.naturalWidth + " × " +
+        state.logo.naturalHeight + "）。Logo 浮在整个画布上，在预览上拖到任意位置，或用下面滑杆精确定位。"
+      : "还没有 Logo。上传后它先出现在画布中央，拖到你想要的位置就行。";
+  }
+  function syncAllControls(){
+    sFont.set(state.fontSize);
+    sTitleX.set(state.titleX); sTitleY.set(state.titleY);
+    sBlockAngle.set(state.blockAngle); sTitleAngle.set(state.titleAngle);
+    sGradAngle.set(state.gradAngle); sGradPos.set(state.gradPos);
+    sGradRange.set(state.gradRange);
+    sSlant.set(state.slant);
+    sEdgeShadow.set(state.edgeShadow);
+    sEdgeShadowSize.set(state.edgeShadowSize);
+    sEdgeLine.set(state.edgeLine);
+    sLineH.set(state.lineHeight); sLetter.set(state.letterSpacing);
+    sStroke.set(state.strokeWidth); sShadow.set(state.shadow);
+    sTitleOpacity.set(state.titleOpacity);
+    sTitleBgOpacity.set(state.titleBgOpacity);
+    sTitleBgPadX.set(state.titleBgPadX);
+    sTitleBgPadY.set(state.titleBgPadY);
+    sTitleBgRadius.set(state.titleBgRadius);
+    sScale.set(state.photoScale); sX.set(state.photoX); sY.set(state.photoY);
+    sPhotoAngle.set(state.photoAngle);
+    sPhotoBrightness.set(state.photoBrightness);
+    sPhotoContrast.set(state.photoContrast);
+    sPhotoSaturate.set(state.photoSaturate);
+    sPhotoBlur.set(state.photoBlur);
+    sPhotoVignette.set(state.photoVignette);
+    sPhotoGradDark.set(state.photoGradDark);
+    sPhotoGradAngle.set(state.photoGradAngle);
+    sPhotoGradRange.set(state.photoGradRange);
+    sLogoX.set(state.logoX); sLogoY.set(state.logoY);
+    sLogoSize.set(state.logoW); sLogoOpacity.set(state.logoOpacity);
+    sLogoShadow.set(state.logoShadow);
+    sLogoShadowSize.set(state.logoShadowSize);
+    sLogoAngle.set(state.logoAngle);
+    refreshGradientColor();
+    rebuildBodyTabs();
+    syncBodyControls();
+    syncExtraControls();
+    syncButtons();
+    syncLogoTint();
+    syncPhotoLogoUI();
+    syncAngleNums();
+  }
   function restoreSave(){
     var raw = null;
     try { raw = localStorage.getItem(SAVE_KEY); } catch (e) {}
@@ -2396,39 +3679,50 @@
     });
     titleEl.value = d.title || "";
     if (Array.isArray(d.bodies) && d.bodies.length){
-      bodies = [0,1,2,3].map(function(i){
+      var seenIds = {};
+      bodies = d.bodies.map(function(saved, i){
         var base = bodyDefault(i);
-        var saved = d.bodies[i] || {};
         Object.keys(base).forEach(function(k){
-          if (k in saved) base[k] = saved[k];
+          if (saved && k in saved) base[k] = saved[k];
         });
+        if (!base.id || seenIds[base.id]) base.id = "b" + (++bodyUid);
+        seenIds[base.id] = true;
+        var m = /^b(\d+)$/.exec(base.id);
+        if (m) bodyUid = Math.max(bodyUid, parseInt(m[1],10));
         return base;
       });
     }
-    selectedBody = clamp(d.selectedBody || 0, 0, 3);
+    selectedBody = clamp(d.selectedBody || 0, 0, bodies.length-1);
+    extras = [];
+    if (Array.isArray(d.extras)){
+      extras = d.extras.map(function(saved){
+        var x = {
+          id:"x" + (++extraUid), type:"shape", shape:"rect",
+          x:W/2, y:H/2, w:320, h:320, angle:0, opacity:100, visible:true,
+          fill:"#D95D0E", strokeColor:"#1b1a17", strokeWidth:0,
+          name:"", dataUrl:""
+        };
+        Object.keys(x).forEach(function(k){
+          if (saved && k in saved) x[k] = saved[k];
+        });
+        if (saved && saved.id) x.id = saved.id;
+        var m2 = /^x(\d+)$/.exec(x.id);
+        if (m2) extraUid = Math.max(extraUid, parseInt(m2[1],10));
+        if (x.type === "sticker" && x.dataUrl){
+          var simg = new Image();
+          simg.onload = function(){ x.img = simg; draw(); };
+          simg.src = x.dataUrl;
+        }
+        return x;
+      });
+    }
+    selectedExtraId = (d.selectedExtraId &&
+      extras.some(function(x){ return x.id === d.selectedExtraId; }))
+      ? d.selectedExtraId : (extras.length ? extras[0].id : null);
     savedColors = Array.isArray(d.savedColors) ? d.savedColors.slice(0, 8) : [];
-    sFont.set(state.fontSize);
-    sTitleX.set(state.titleX); sTitleY.set(state.titleY);
-    sBlockAngle.set(state.blockAngle); sTitleAngle.set(state.titleAngle);
-    sGradAngle.set(state.gradAngle); sGradPos.set(state.gradPos);
-    sGradRange.set(state.gradRange);
-    sSlant.set(state.slant);
-    sEdgeShadow.set(state.edgeShadow);
-    sEdgeShadowSize.set(state.edgeShadowSize);
-    sEdgeLine.set(state.edgeLine);
-    sLineH.set(state.lineHeight); sLetter.set(state.letterSpacing);
-    sStroke.set(state.strokeWidth); sShadow.set(state.shadow);
-    sTitleOpacity.set(state.titleOpacity);
-    sScale.set(state.photoScale); sX.set(state.photoX); sY.set(state.photoY);
-    sLogoX.set(state.logoX); sLogoY.set(state.logoY);
-    sLogoSize.set(state.logoW); sLogoOpacity.set(state.logoOpacity);
-    sLogoShadow.set(state.logoShadow);
-    sLogoShadowSize.set(state.logoShadowSize);
-    refreshGradientColor();
-    syncBodyControls();
-    syncButtons();
-    syncLogoTint();
-    syncAngleNums();
+    setCanvasSize(state.canvasW || 1080, state.canvasH || 1440, false);
+    normalizeLayerOrder();
+    syncAllControls();
     draw();
     if (d.photo && d.photo.dataUrl){
       var pimg = new Image();
@@ -2452,47 +3746,324 @@
     return true;
   }
 
-  /* ---------- export: exactly 1080 x 1440 ---------- */
+  /* ---------- undo / redo (item 1) ----------
+     Snapshot based, debounced 450ms so slider drags and typing merge into
+     one step. Photo/logo/sticker images and their dataURLs are kept by
+     reference (strings/objects are shared, never deep-copied), so 50 steps
+     stay cheap even with multi-MB images. */
+  var historyStack = [], historyIdx = -1, historyTimer = null;
+  var historyReady = false, historyApplying = false;
+  function captureSnapshot(){
+    var st = {};
+    SAVE_STATE_KEYS.forEach(function(k){
+      st[k] = k === "layerOrder" && state.layerOrder
+        ? state.layerOrder.slice() : state[k];
+    });
+    return {
+      title:titleEl.value, state:st,
+      bodies:JSON.parse(JSON.stringify(bodies)),
+      extras:extras.map(function(x){
+        var o = {};
+        Object.keys(x).forEach(function(k){ o[k] = x[k]; }); // img by ref
+        return o;
+      }),
+      selectedBody:selectedBody, selectedExtraId:selectedExtraId,
+      savedColors:savedColors.slice(),
+      photo:state.photo, photoName:state.photoName,
+      photoData:state.photoData || "", photoUrl:state.photoUrl,
+      logo:state.logo, logoName:state.logoName,
+      logoData:state.logoData || "", logoUrl:state.logoUrl,
+      logoTint:state.logoTint
+    };
+  }
+  function snapshotKey(snap){
+    return JSON.stringify({
+      t:snap.title, s:snap.state, b:snap.bodies,
+      x:snap.extras.map(function(x){
+        var o = {};
+        Object.keys(x).forEach(function(k){
+          if (k !== "img" && k !== "dataUrl") o[k] = x[k];
+        });
+        o.dataLen = x.dataUrl ? x.dataUrl.length : 0;
+        return o;
+      }),
+      sb:snap.selectedBody, se:snap.selectedExtraId, sc:snap.savedColors,
+      pn:snap.photoName, ln:snap.logoName,
+      pd:snap.photoData.length, ld:snap.logoData.length
+    });
+  }
+  function snapshotsEqual(a, b){
+    return a.photo === b.photo && a.logo === b.logo &&
+      a.photoData === b.photoData && a.logoData === b.logoData &&
+      snapshotKey(a) === snapshotKey(b);
+  }
+  function updateHistoryButtons(){
+    $("undoBtn").disabled = historyIdx <= 0;
+    $("redoBtn").disabled = historyIdx >= historyStack.length - 1;
+  }
+  function commitHistory(){
+    if (!historyReady || historyApplying) return;
+    var snap = captureSnapshot();
+    if (historyIdx >= 0 && snapshotsEqual(snap, historyStack[historyIdx])){
+      updateHistoryButtons();
+      return;
+    }
+    historyStack = historyStack.slice(0, historyIdx + 1);
+    historyStack.push(snap);
+    if (historyStack.length > 50) historyStack.shift();
+    historyIdx = historyStack.length - 1;
+    updateHistoryButtons();
+  }
+  function scheduleHistory(){
+    if (!historyReady || historyApplying) return;
+    if (historyTimer) clearTimeout(historyTimer);
+    historyTimer = setTimeout(commitHistory, 450);
+  }
+  function flushHistory(){
+    if (historyTimer){ clearTimeout(historyTimer); historyTimer = null; }
+    commitHistory();
+  }
+  function applySnapshot(snap){
+    historyApplying = true;
+    SAVE_STATE_KEYS.forEach(function(k){
+      if (k in snap.state) state[k] = k === "layerOrder" && snap.state[k]
+        ? snap.state[k].slice() : snap.state[k];
+    });
+    titleEl.value = snap.title;
+    bodies = JSON.parse(JSON.stringify(snap.bodies));
+    extras = snap.extras.map(function(x){
+      var o = {};
+      Object.keys(x).forEach(function(k){ o[k] = x[k]; });
+      return o;
+    });
+    selectedBody = clamp(snap.selectedBody, 0, bodies.length-1);
+    selectedExtraId = snap.selectedExtraId;
+    savedColors = snap.savedColors.slice();
+    state.photo = snap.photo; state.photoName = snap.photoName;
+    state.photoData = snap.photoData; state.photoUrl = snap.photoUrl;
+    state.logo = snap.logo; state.logoName = snap.logoName;
+    state.logoData = snap.logoData; state.logoUrl = snap.logoUrl;
+    state.logoTint = snap.logoTint;
+    logoTintCache = { key:"", canvas:null };
+    setCanvasSize(state.canvasW || 1080, state.canvasH || 1440, false);
+    normalizeLayerOrder();
+    syncAllControls();
+    draw();
+    historyApplying = false;
+    updateHistoryButtons();
+  }
+  function undo(){
+    flushHistory();
+    if (historyIdx <= 0) return;
+    historyIdx--;
+    applySnapshot(historyStack[historyIdx]);
+  }
+  function redo(){
+    flushHistory();
+    if (historyIdx >= historyStack.length - 1) return;
+    historyIdx++;
+    applySnapshot(historyStack[historyIdx]);
+  }
+  $("undoBtn").addEventListener("click", undo);
+  $("redoBtn").addEventListener("click", redo);
+  function historyReset(){
+    historyStack = [captureSnapshot()];
+    historyIdx = 0;
+    historyReady = true;
+    updateHistoryButtons();
+  }
+
+  /* ---------- export ---------- */
   function exportPng(){
     ensureFontLoaded().then(function(){ doExport(); });
   }
-  function doExport(){
+  function renderExportCanvas(ow, oh){
+    suppressOverlay = true;
     draw();
-    var sel = $("exportSize");
-    var parts = (sel ? sel.value : "1080x1440").split("x");
-    var ow = parseInt(parts[0],10) || W, oh = parseInt(parts[1],10) || H;
     var out = document.createElement("canvas");
     out.width = ow; out.height = oh;
     var octx = out.getContext("2d");
+    var fmt = $("exportFormat").value;
+    if (fmt === "jpeg"){
+      octx.fillStyle = $("exportBg").value || "#ffffff";
+      octx.fillRect(0, 0, ow, oh);
+    }
     var scale = Math.max(ow / W, oh / H);
     var dw = W * scale, dh = H * scale;
     octx.drawImage(canvas, (ow - dw) / 2, (oh - dh) / 2, dw, dh);
-    var name = fileName().replace(/-\d+x\d+\.png$/, "-" + ow + "x" + oh + ".png");
-    function done(){
-      $("exportDone").textContent = "已导出 " + name + "（" + ow + " × " + oh + "）";
-    }
-    if (out.toBlob){
-      out.toBlob(function(blob){
-        if (!blob) return;
-        var a = document.createElement("a");
-        a.href = URL.createObjectURL(blob);
-        a.download = name;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
-        done();
-      }, "image/png");
-    } else {
-      var a = document.createElement("a");
-      a.href = out.toDataURL("image/png");
-      a.download = name;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      done();
-    }
+    suppressOverlay = false;
+    draw();
+    return out;
   }
+  function canvasBlob(cnv){
+    var fmt = $("exportFormat").value;
+    var type = fmt === "jpeg" ? "image/jpeg"
+      : fmt === "webp" ? "image/webp" : "image/png";
+    var q = parseInt($("exportQuality").value, 10) / 100;
+    return new Promise(function(resolve){
+      if (cnv.toBlob) cnv.toBlob(resolve, type, q);
+      else {
+        try {
+          var bin = atob(cnv.toDataURL(type, q).split(",")[1]);
+          var arr = new Uint8Array(bin.length);
+          for (var i=0;i<bin.length;i++) arr[i] = bin.charCodeAt(i);
+          resolve(new Blob([arr], { type:type }));
+        } catch (e) { resolve(null); }
+      }
+    });
+  }
+  function exportExt(){
+    var f = $("exportFormat").value;
+    return f === "jpeg" ? "jpg" : f;
+  }
+  function downloadBlob(blob, name){
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+  }
+  function doExport(){
+    var sel = $("exportSize");
+    var parts = (sel ? sel.value : W+"x"+H).split("x");
+    var ow = parseInt(parts[0],10) || W, oh = parseInt(parts[1],10) || H;
+    var out = renderExportCanvas(ow, oh);
+    var name = fileName().replace(/-\d+x\d+\.png$/,
+      "-" + ow + "x" + oh + "." + exportExt());
+    canvasBlob(out).then(function(blob){
+      if (!blob) return;
+      downloadBlob(blob, name);
+      $("exportDone").textContent = "已导出 " + name + "（" + ow + " × " + oh + "）";
+    });
+  }
+  /* batch export (item 11): same layout, one title per line, optional
+     body-1 per line, packed into one ZIP (store method, written inline
+     so no CDN dependency; PNG/JPG/WebP barely compress further anyway).
+     Current canvas state is restored afterwards. */
+  var CRC_TABLE = null;
+  function crc32(bytes){
+    if (!CRC_TABLE){
+      CRC_TABLE = [];
+      for (var n=0;n<256;n++){
+        var c = n;
+        for (var k=0;k<8;k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+        CRC_TABLE[n] = c >>> 0;
+      }
+    }
+    var crc = 0xFFFFFFFF;
+    for (var i=0;i<bytes.length;i++)
+      crc = CRC_TABLE[(crc ^ bytes[i]) & 0xFF] ^ (crc >>> 8);
+    return (crc ^ 0xFFFFFFFF) >>> 0;
+  }
+  function makeZip(files){ // [{name, bytes:Uint8Array}]
+    var enc = new TextEncoder();
+    var chunks = [], central = [], offset = 0;
+    var now = new Date();
+    var dosTime = ((now.getHours()&31)<<11) | ((now.getMinutes()&63)<<5) |
+      ((now.getSeconds()/2)&31);
+    var dosDate = (((now.getFullYear()-1980)&127)<<9) |
+      (((now.getMonth()+1)&15)<<5) | (now.getDate()&31);
+    files.forEach(function(f){
+      var nameBytes = enc.encode(f.name);
+      var crc = crc32(f.bytes);
+      var local = new DataView(new ArrayBuffer(30));
+      local.setUint32(0, 0x04034b50, true);
+      local.setUint16(4, 20, true);
+      local.setUint16(6, 0x0800, true); // UTF-8 filenames
+      local.setUint16(8, 0, true);      // store, no compression
+      local.setUint16(10, dosTime, true);
+      local.setUint16(12, dosDate, true);
+      local.setUint32(14, crc, true);
+      local.setUint32(18, f.bytes.length, true);
+      local.setUint32(22, f.bytes.length, true);
+      local.setUint16(26, nameBytes.length, true);
+      local.setUint16(28, 0, true);
+      chunks.push(new Uint8Array(local.buffer), nameBytes, f.bytes);
+      var cen = new DataView(new ArrayBuffer(46));
+      cen.setUint32(0, 0x02014b50, true);
+      cen.setUint16(4, 20, true);
+      cen.setUint16(6, 20, true);
+      cen.setUint16(8, 0x0800, true);
+      cen.setUint16(10, 0, true);
+      cen.setUint16(12, dosTime, true);
+      cen.setUint16(14, dosDate, true);
+      cen.setUint32(16, crc, true);
+      cen.setUint32(20, f.bytes.length, true);
+      cen.setUint32(24, f.bytes.length, true);
+      cen.setUint16(28, nameBytes.length, true);
+      cen.setUint32(42, offset, true);
+      central.push(new Uint8Array(cen.buffer), nameBytes);
+      offset += 30 + nameBytes.length + f.bytes.length;
+    });
+    var centralSize = central.reduce(function(a,c){ return a + c.length; }, 0);
+    var end = new DataView(new ArrayBuffer(22));
+    end.setUint32(0, 0x06054b50, true);
+    end.setUint16(8, files.length, true);
+    end.setUint16(10, files.length, true);
+    end.setUint32(12, centralSize, true);
+    end.setUint32(16, offset, true);
+    return new Blob(chunks.concat(central, [new Uint8Array(end.buffer)]),
+      { type:"application/zip" });
+  }
+  $("batchExportBtn").addEventListener("click", function(){
+    var titles = $("batchTitles").value.split("\n")
+      .map(function(t){ return t.trim(); })
+      .filter(function(t){ return t.length > 0; });
+    if (!titles.length){
+      $("batchStatus").textContent = "先在上面填标题，一行一张。";
+      return;
+    }
+    if (titles.length > 100) titles = titles.slice(0, 100);
+    var bodyLines = $("batchBodies").value.split("\n");
+    var sel = $("exportSize");
+    var parts = (sel ? sel.value : W+"x"+H).split("x");
+    var ow = parseInt(parts[0],10) || W, oh = parseInt(parts[1],10) || H;
+    var keepTitle = titleEl.value;
+    var keepBody = bodies.length ? bodies[0].text : "";
+    var files = [];
+    $("batchExportBtn").disabled = true;
+    ensureFontLoaded().then(function(){
+      var chain = Promise.resolve();
+      titles.forEach(function(t, i){
+        chain = chain.then(function(){
+          $("batchStatus").textContent = "正在生成第 " + (i+1) + " / " +
+            titles.length + " 张…";
+          titleEl.value = t;
+          if (bodies.length && bodyLines[i] && bodyLines[i].trim()){
+            bodies[0].text = bodyLines[i].trim();
+            bodies[0].visible = true;
+          }
+          var out = renderExportCanvas(ow, oh);
+          return canvasBlob(out).then(function(blob){
+            return blob.arrayBuffer();
+          }).then(function(buf){
+            var safe = t.replace(/[\\/:*?"<>|\s]/g,"").slice(0,24) || "封面";
+            var num = ("0" + (i+1)).slice(-2);
+            files.push({ name:"cover-" + num + "-" + safe + "." + exportExt(),
+                         bytes:new Uint8Array(buf) });
+          });
+        });
+      });
+      return chain;
+    }).then(function(){
+      titleEl.value = keepTitle;
+      if (bodies.length) bodies[0].text = keepBody;
+      syncBodyControls(); draw();
+      downloadBlob(makeZip(files), "covers-batch-" + files.length + ".zip");
+      $("batchStatus").textContent = "已打包导出 " + files.length +
+        " 张（ZIP），当前画布已恢复原样。";
+      $("batchExportBtn").disabled = false;
+    }).catch(function(){
+      titleEl.value = keepTitle;
+      if (bodies.length) bodies[0].text = keepBody;
+      syncBodyControls(); draw();
+      $("batchStatus").textContent = "批量导出失败，当前画布已恢复原样。";
+      $("batchExportBtn").disabled = false;
+    });
+  });
+
   /* ---------- template export / import (JSON) ---------- */
   var tplExportBtn = $("tplExport"), tplImportBtn = $("tplImport"), tplFile = $("tplFile");
   if (tplExportBtn) tplExportBtn.addEventListener("click", function(){
@@ -2530,10 +4101,269 @@
     b.addEventListener("click", exportPng);
   });
 
+
+  /* ---------- layer list + inspector (UI rearrangement) ----------
+     The panel shows: toolbar, the layer list (topmost first, photo pinned
+     at the bottom as background), then ONLY the selected layer's card.
+     syncSelectionUI is called from draw() but bails out unless the
+     selection / order / names / visibility actually changed, so dragging
+     and slider input never rebuild the list under the user's finger. */
+  var EYE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+    'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/>' +
+    '<circle cx="12" cy="12" r="3"/></svg>';
+  var EYE_OFF_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+    'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<path d="M4 4l16 16"/><path d="M9.9 6.2A9.6 9.6 0 0 1 12 6c6 0 9.5 6 9.5 6a17.6 17.6 0 0 1-2.7 3.1' +
+    'M6.1 8A16.9 16.9 0 0 0 2.5 12S6 18 12 18c1.2 0 2.3-.2 3.3-.6"/></svg>';
+
+  function firstLine(t){
+    var lines = String(t || "").split("\n").map(function(x){ return x.trim(); })
+      .filter(function(x){ return x.length > 0; });
+    return lines.length ? lines[0] : "";
+  }
+  function layerRows(){
+    var rows = normalizeLayerOrder().slice().reverse().map(function(id){
+      if (id === "logo") return { id:id, kind:"logo", name:"Logo",
+        sub:state.logo ? state.logoName : "未上传",
+        visible:state.logoVisible !== false };
+      if (id === "block") return { id:id, kind:"block", name:"色块",
+        sub:column().label, visible:state.blockVisible !== false };
+      if (id === "title") return { id:id, kind:"title", name:"标题",
+        sub:firstLine(titleEl.value) || "空", visible:!!state.titleVisible };
+      if (id.indexOf("body:") === 0){
+        var bid = id.slice(5);
+        for (var i=0;i<bodies.length;i++) if (bodies[i].id === bid){
+          return { id:id, kind:"body", bodyIdx:i, name:"正文 " + (i+1),
+            sub:firstLine(bodies[i].text) || "空", visible:!!bodies[i].visible };
+        }
+      }
+      if (id.indexOf("extra:") === 0){
+        var xid = id.slice(6);
+        for (var j=0;j<extras.length;j++) if (extras[j].id === xid){
+          return { id:id, kind:"extra", name:extraLabel(extras[j], j),
+            sub:extras[j].type === "sticker" ? (extras[j].name || "") : "",
+            visible:!!extras[j].visible };
+        }
+      }
+      return null;
+    }).filter(function(r){ return r; });
+    rows.push({ id:"photo", kind:"photo", name:"照片",
+      sub:state.photo ? state.photoName : "未上传", tag:"背景",
+      visible:state.photoVisible !== false });
+    return rows;
+  }
+  function isRowSelected(r){
+    if (!selectedLayer) return false;
+    if (r.kind === "body")
+      return selectedLayer.kind === "body" && selectedLayer.id === r.id.slice(5);
+    if (r.kind === "extra")
+      return selectedLayer.kind === "extra" && selectedLayer.id === r.id.slice(6);
+    return selectedLayer.kind === r.kind;
+  }
+  function selectRow(r){
+    if (r.kind === "body") selectBody(r.bodyIdx);
+    else if (r.kind === "extra") selectExtra(r.id.slice(6));
+    else { selectedLayer = { kind:r.kind }; draw(); }
+  }
+  function toggleRowVisible(r){
+    if (r.kind === "title"){ state.titleVisible = !state.titleVisible; syncButtons(); }
+    else if (r.kind === "block") state.blockVisible = state.blockVisible === false;
+    else if (r.kind === "logo") state.logoVisible = state.logoVisible === false;
+    else if (r.kind === "photo") state.photoVisible = state.photoVisible === false;
+    else if (r.kind === "body"){
+      bodies[r.bodyIdx].visible = !bodies[r.bodyIdx].visible;
+      if (r.bodyIdx === selectedBody) syncBodyControls();
+    } else if (r.kind === "extra"){
+      var x = null;
+      extras.forEach(function(e){ if ("extra:"+e.id === r.id) x = e; });
+      if (x){ x.visible = !x.visible; syncExtraControls(); }
+    }
+    draw();
+  }
+  var dragLayerId = null;
+  function renderLayerList(){
+    var box = $("layerList");
+    box.innerHTML = "";
+    layerRows().forEach(function(r){
+      var row = document.createElement("div");
+      row.className = "layer-row" + (isRowSelected(r) ? " selected" : "") +
+        (r.visible ? "" : " is-hidden");
+      row.setAttribute("role", "option");
+      row.setAttribute("aria-selected", isRowSelected(r) ? "true" : "false");
+      row.dataset.layerId = r.id;
+      var drag = document.createElement("span");
+      drag.className = "layer-drag" + (r.kind === "photo" ? " none" : "");
+      drag.textContent = "⠿";
+      drag.title = r.kind === "photo" ? "照片是背景层，固定在最底" : "拖动排序";
+      row.appendChild(drag);
+      var name = document.createElement("span");
+      name.className = "layer-name";
+      name.textContent = r.name;
+      if (r.sub){
+        var sub = document.createElement("span");
+        sub.className = "sub";
+        sub.textContent = " · " + r.sub;
+        name.appendChild(sub);
+      }
+      name.title = r.name + (r.sub ? " · " + r.sub : "");
+      row.appendChild(name);
+      if (r.tag){
+        var tag = document.createElement("span");
+        tag.className = "layer-tag"; tag.textContent = r.tag;
+        row.appendChild(tag);
+      }
+      var eye = document.createElement("button");
+      eye.type = "button";
+      eye.className = "layer-eye" + (r.visible ? "" : " off");
+      eye.innerHTML = r.visible ? EYE_SVG : EYE_OFF_SVG;
+      eye.title = (r.visible ? "隐藏" : "显示") + r.name;
+      eye.setAttribute("aria-label", eye.title);
+      eye.addEventListener("click", function(e){
+        e.stopPropagation();
+        toggleRowVisible(r);
+      });
+      row.appendChild(eye);
+      row.addEventListener("click", function(){ selectRow(r); });
+      if (r.kind !== "photo"){
+        row.draggable = true;
+        row.addEventListener("dragstart", function(e){
+          dragLayerId = r.id;
+          row.classList.add("dragging");
+          if (e.dataTransfer){
+            e.dataTransfer.effectAllowed = "move";
+            try { e.dataTransfer.setData("text/plain", r.id); } catch (err) {}
+          }
+        });
+        row.addEventListener("dragend", function(){
+          dragLayerId = null;
+          Array.prototype.forEach.call(box.children, function(c){
+            c.classList.remove("dragging","drag-over-top","drag-over-bottom");
+          });
+        });
+        row.addEventListener("dragover", function(e){
+          if (!dragLayerId || dragLayerId === r.id) return;
+          e.preventDefault();
+          var rect = row.getBoundingClientRect();
+          var before = (e.clientY - rect.top) < rect.height / 2;
+          row.classList.toggle("drag-over-top", before);
+          row.classList.toggle("drag-over-bottom", !before);
+          row.dataset.dropBefore = before ? "1" : "";
+        });
+        row.addEventListener("dragleave", function(){
+          row.classList.remove("drag-over-top","drag-over-bottom");
+        });
+        row.addEventListener("drop", function(e){
+          e.preventDefault();
+          if (!dragLayerId || dragLayerId === r.id) return;
+          /* list is topmost-first; layerOrder is bottom->top */
+          var list = normalizeLayerOrder().slice().reverse()
+            .filter(function(id){ return id !== dragLayerId; });
+          var at = list.indexOf(r.id);
+          if (!row.dataset.dropBefore) at += 1;
+          list.splice(at, 0, dragLayerId);
+          state.layerOrder = list.reverse();
+          dragLayerId = null;
+          draw();
+        });
+      }
+      box.appendChild(row);
+    });
+  }
+  var selectionSig = "", prevSelKind = "";
+  function syncSelectionUI(){
+    var kind = selectedLayer ? selectedLayer.kind : "";
+    var rows = layerRows();
+    var sig = kind + "|" + (selectedLayer && selectedLayer.id || "") + "|" +
+      rows.map(function(r){
+        return r.id + ":" + r.name + ":" + r.sub + ":" + (r.visible ? 1 : 0);
+      }).join(",") + "|" + state.fontId + "|" +
+      (curBody() ? curBody().fontId : "") + "|" + bodies.length;
+    if (sig === selectionSig) return;
+    selectionSig = sig;
+    renderLayerList();
+    var shown = false;
+    Array.prototype.forEach.call(
+      document.querySelectorAll("[data-inspector]"), function(card){
+        var on = card.getAttribute("data-inspector") === kind;
+        card.hidden = !on;
+        if (on) shown = true;
+      });
+    $("inspectorHint").hidden = shown;
+    if (kind && kind !== prevSelKind){
+      var card = document.querySelector('[data-inspector="' + kind + '"]');
+      if (card) requestAnimationFrame(function(){
+        var r = card.getBoundingClientRect();
+        if (r.top > window.innerHeight - 80 || r.bottom < 0)
+          card.scrollIntoView({ block:"start", behavior:"smooth" });
+      });
+    }
+    prevSelKind = kind;
+    var canCopy = kind === "body" || kind === "extra";
+    $("layerCopyBtn").disabled = !canCopy;
+    $("layerDeleteBtn").disabled = !canCopy ||
+      (kind === "body" && bodies.length <= 1);
+    $("layerCopyBtn").title = canCopy ? "复制选中层" : "正文 / 贴纸 / 形状层可复制";
+    $("layerDeleteBtn").title = canCopy ? "删除选中层" : "正文 / 贴纸 / 形状层可删除";
+    var tf = $("titleFontSummary"), bf = $("bodyFontSummary");
+    if (tf) tf.textContent = "字体 · " + fontById(state.fontId).label;
+    if (bf && curBody()) bf.textContent = "字体 · " + fontById(curBody().fontId).label;
+    if (kind === "body")
+      $("h-body").textContent = "正文 " + (selectedBody + 1);
+    if (kind === "extra" && curExtra())
+      $("h-extra").textContent = extraLabel(curExtra(), extras.indexOf(curExtra()));
+  }
+  $("layerCopyBtn").addEventListener("click", function(){
+    if (!selectedLayer) return;
+    if (selectedLayer.kind === "body") copyBody(selectedBody);
+    else if (selectedLayer.kind === "extra") copyExtra(selectedLayer.id);
+  });
+  $("layerDeleteBtn").addEventListener("click", function(){
+    if (!selectedLayer) return;
+    if (selectedLayer.kind === "body") deleteBody(selectedBody);
+    else if (selectedLayer.kind === "extra") deleteExtra(selectedLayer.id);
+  });
+  $("shapeMenuBtn").addEventListener("click", function(){
+    var menu = $("shapeMenu");
+    menu.hidden = !menu.hidden;
+    $("shapeMenuBtn").setAttribute("aria-expanded", menu.hidden ? "false" : "true");
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-add-shape]"), function(b){
+    b.addEventListener("click", function(){
+      $("shapeMenu").hidden = true;
+      $("shapeMenuBtn").setAttribute("aria-expanded", "false");
+    });
+  });
+  /* hex input + shared palette live in each card's "more" fold, not on the
+     common path; label them so it is clear which color they edit */
+  Array.prototype.forEach.call(
+    document.querySelectorAll("section.card > .color-tools, section.card > .small-note"),
+    function(el){
+      var card = el.parentNode;
+      var bodyEl = card.querySelector("details.more .fold-body");
+      if (!bodyEl) return;
+      if (el.classList.contains("color-tools")){
+        var hex = el.querySelector(".hex-input");
+        var lbl = document.createElement("p");
+        lbl.className = "small-note";
+        lbl.style.fontWeight = "700";
+        lbl.style.color = "var(--ink)";
+        lbl.textContent = (hex ? hex.getAttribute("aria-label").split("色号")[0] : "颜色") +
+          " · 色号与色板";
+        bodyEl.insertBefore(lbl, bodyEl.firstChild);
+        bodyEl.insertBefore(el, lbl.nextSibling);
+      } else {
+        bodyEl.appendChild(el);
+      }
+    });
+
   /* ---------- init ---------- */
   syncBodyControls();
   if (!restoreSave()) loadPreset(0);
   saveEnabled = true;
+  rebuildExportSizes();
+  syncExtraControls();
+  historyReset();
   ensureFontLoaded();
   if (document.fonts && document.fonts.ready){
     document.fonts.ready.then(function(){ draw(); });
