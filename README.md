@@ -1,8 +1,16 @@
 # 封面排版工具 · Cover Layout Tool
 
-不用 Photoshop 也能做短视频封面：拖入照片、改标题和字体、放上 logo，一键导出 PNG。单文件、零依赖，所有处理都在本地浏览器完成，不上传任何图片。
+免费的在线封面排版工具：做抖音封面、小红书封面不用开 Photoshop。拖入照片、改标题和字体、放上 logo，一键导出 1080×1440（3:4）PNG。单文件、零依赖，所有处理都在本地浏览器完成，不上传任何图片，手机也能用。
 
-**在线演示**：https://levyliuyancong-dot.github.io/cover-layout-tool/
+## ▶ 在线使用（免安装）
+
+**👉 https://levyliuyancong-dot.github.io/cover-layout-tool/**
+
+打开即用，首次打开需联网加载字体，之后浏览器会缓存。
+
+## ⬇ 下载 ZIP 本地使用
+
+仓库页点绿色 **Code → Download ZIP**，解压后用浏览器打开 `index.html` 即可（单文件，字体从 jsDelivr CDN 加载，首次打开需联网）。
 
 ![封面排版工具截图](screenshot.png)
 
@@ -19,7 +27,7 @@
 
 ## 使用
 
-直接打开在线演示，或下载本仓库后用浏览器打开 `index.html`（单文件，字体从 jsDelivr CDN 加载，首次打开需联网；用本地服务器打开效果最佳，如 `python3 -m http.server`）。
+两种方式：①在线使用——打开上面的演示链接；②本地使用——下载 ZIP 解压后用浏览器打开 `index.html`（用本地服务器打开效果最佳，如 `python3 -m http.server`）。两种方式首次打开都需联网加载字体。
 
 ## 字体来源（CDN）
 
