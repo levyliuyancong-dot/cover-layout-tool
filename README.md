@@ -1,5 +1,10 @@
 # 五步封面 · FiveStep Cover
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="calmsky-logo-dark.svg">
+  <img src="calmsky-logo.svg" alt="by CALMSKY · Culture Technology Studio" width="240">
+</picture>
+
 免费的在线封面排版工具。设计原则只有一条：**五步之内找不到你要的东西，就是没用的**——所以界面只露当前图层的设置，常用任务全部 3 步以内。做抖音封面、小红书封面不用开 Photoshop：拖入照片、改标题、点导出。单文件、零依赖，所有处理都在本地浏览器完成，不上传任何图片，手机也能用。
 
 ## ▶ 在线使用（免安装）
