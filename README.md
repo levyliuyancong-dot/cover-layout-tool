@@ -11,7 +11,7 @@
 
 **👉 https://levyliuyancong-dot.github.io/fivestep-cover/**
 
-（仓库原名 cover-layout-tool，旧演示地址会自动跳转到新地址。）打开即用，首次打开需联网加载字体，之后浏览器会缓存。
+打开即用，首次打开需联网加载字体，之后浏览器会缓存。
 
 ## ⬇ 下载 ZIP 本地使用
 
