@@ -1,2 +1,5 @@
 .DS_Store
 *.log
+
+# 本地调研报告，不随仓库发布
+poster-research-*.md

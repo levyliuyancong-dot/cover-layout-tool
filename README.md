@@ -5,7 +5,7 @@
   <img src="calmsky-logo.svg" alt="by CALMSKY · Culture Technology Studio" width="240">
 </picture>
 
-免费的在线封面排版工具。设计原则只有一条：**五步之内找不到你要的东西，就是没用的**——所以界面只露当前图层的设置，常用任务全部 3 步以内。做抖音封面、小红书封面不用开 Photoshop：拖入照片、改标题、点导出。单文件、零依赖，所有处理都在本地浏览器完成，不上传任何图片，手机也能用。
+免费的在线封面与海报排版工具。设计原则只有一条：**五步之内找不到你要的东西，就是没用的**——所以界面只露当前图层的设置，常用任务全部 3 步以内。AI 出图解决「有没有画面」，标题压哪、字多大、留白多少还是手搓的活——这个工具就做手搓那一半：做抖音封面、小红书封面、活动海报不用开 Photoshop，拖入照片、改标题、点导出。单文件、零依赖，所有处理都在本地浏览器完成，不上传任何图片，手机也能用。首次打开有三步上手引导，右上角「? 教程」随时可重看。当前版本 **v1.2.0**，遇到问题或想要新功能，点右上角「反馈」。
 
 ## ▶ 在线使用（免安装）
 
@@ -17,7 +17,7 @@
 
 仓库页点绿色 **Code → Download ZIP**，解压后用浏览器打开 `index.html` 即可（单文件，字体从 jsDelivr CDN 加载，首次打开需联网）。
 
-![五步封面截图](screenshot.svg)
+![五步封面截图](screenshot.png)
 
 ## 五步法
 
@@ -32,13 +32,25 @@
 | 调照片亮度 / 切换竖排 | 3 |
 | 换画布比例 / 导出 PNG / 撤销 | 1 |
 | 导出 JPG | 2 |
-| 批量导出 | 3 |
+| 套海报版式预设 / 加信息块 / 换字体搭配 / 换配色 | 2 |
+| 样机预览 / 印刷检查 | 2 |
+| 批量导出 / 系列海报变体 / 本地去底色 | 3 |
 
 ## 功能
 
 - **图层列表 + 属性面板**：照片、色块、标题、正文、贴纸/形状、Logo 全部成层；点哪层只显示哪层的设置，图层可拖动排序、显隐、复制、删除，冷门项折在「更多设置」里。
 - **撤销/重做**：按钮或 Ctrl/Cmd+Z，最多 50 步。
-- **画布比例**：3:4、9:16、1:1、4:5、16:9 真画布 + 自定义宽高，切换时各层自动换算。
+- **画布比例**：封面 3:4、9:16、1:1、4:5、16:9，海报 A 系 1:1.414、50×70、电影 2:3、18×24、易拉宝，另可自定义宽高；切换比例时各层等比换算、文字溢出自动收字号，一步撤销回原比例。海报导出按 dpi 分档映射真实毫米（A4/A3/A2 用 300dpi，A1/A0 用 150dpi），是真像素不是拉伸。
+- **海报版式预设**：9 款一键套用（瑞士网格·展览讲座 / 大字报·活动宣言 / 极简留白·品牌发布 / 电影海报·短片首映 / 复古旅行·城市漫游 / Art Deco·晚宴派对 / 拼贴超现实·市集快闪 / 纯排印书封·新书分享 / 新中式节气·茶会雅集），保留你的文字、照片、贴纸与信息块，长标题自动收字号。
+- **信息块**：日期 / 地点 / 票价 / 编号 / 角标 / 卖点句 / 二维码成组添加，各自独立成层；二维码本地生成（不联网），可扫验证。
+- **字体搭配与配色库**：10 套按气质命名的字体三件套、10 套整套配色，一键换、可与版式预设组合。
+- **装饰元素**：网格线、条形码条、圆环字、空心字、重复字纹理、网点纸纹、英文小字填充、描边叠加字、双色调照片，全部代码绘制、独立图层。
+- **形状裁切与拼贴格**：主照片拱形 / 圆形 / 斜切 / 圆角裁切；双图、三图拼贴槽位分别上传。
+- **品牌套件**：本地保存多套 logo / 品牌色 / 字体组合，一键套用。
+- **本地去底色**：色键法抠纯色背景，容差/羽化可调；复杂背景效果有限，界面里明说。
+- **样机预览**：成品贴进墙面画框 / 手机 / 街头海报栏三场景导出，预览即导出，不改设计。
+- **印刷检查 + PDF**：出血 3mm、安全区 10mm、最小字号、照片有效 dpi、二维码模块尺寸逐项报数值；PDF 带真实毫米尺寸与裁切标记（RGB，非 CMYK，界面明说）。
+- **系列海报变体**：多标题 × 多配色 × 多照片轮换，一次打包 ZIP。
 - **文字**：标题 + 任意多层正文（可增删复制），每层字体/字号/位置/旋转/颜色/对齐/行距/字距/描边/阴影/不透明度/底色条/竖排，控件互不耦合。
 - **贴纸/形状层**：可上传多张贴纸图；形状 7 种（圆/椭圆、矩形、圆角矩形、三角形、箭头、星形、分割线），填充/描边可调。
 - **照片处理**：缩放、偏移、旋转、翻转，亮度/对比/饱和/模糊、暗角、渐变压暗。
@@ -71,7 +83,18 @@
 
 ## English summary
 
-FiveStep Cover is a single-file, zero-dependency cover layout editor for short-video thumbnails, built on one rule: if you can't find what you need within five steps, the tool is useless — every common task takes at most three. Layer list plus per-layer inspector, undo/redo, drag-to-reorder layers, unlimited text layers with vertical typesetting and text backplates, sticker/shape layers, photo adjustments (brightness, contrast, saturation, blur, vignette), snap guides, keyboard shortcuts, batch export as ZIP, canvas ratios 3:4 / 9:16 / 1:1 / 4:5 / 16:9 plus custom size, and PNG/JPG/WebP export. Ships with 25 free Chinese fonts (19 from the jsDelivr CDN, 6 macOS system fonts), autosaves locally, supports template JSON import/export and touch dragging. Editing runs locally in your browser — no image uploads; fonts are fetched from the CDN on first load.
+FiveStep Cover is a single-file, zero-dependency cover and poster layout editor, built on one rule: if you can't find what you need within five steps, the tool is useless — every common task takes at most three. AI can generate the picture; where the title sits, how big the type is, and how much whitespace breathes is still hand work — this tool does the hand half. Layer list plus per-layer inspector, undo/redo, drag-to-reorder layers, unlimited text layers with vertical typesetting and text backplates, sticker/shape layers, photo adjustments, snap guides, keyboard shortcuts, batch export as ZIP, and PNG/JPG/WebP export. Poster side: A-series / 50×70 / 2:3 movie / 18×24 / roll-up ratios with true-millimetre dpi-mapped export, 9 one-click layout presets that keep your text and photo, info blocks (date/venue/price/number/badge/tagline/QR code, generated locally), font-pairing and colour-scheme presets, code-drawn decorations, shape crops and collage grids, brand kits, local background-colour removal, mockup previews (framed wall / phone / street board), print checks with PDF export, and series variants packed as ZIP. Ships with 25 free Chinese fonts (19 from the jsDelivr CDN, 6 macOS system fonts), autosaves locally, supports template JSON import/export and touch dragging. Editing runs locally in your browser — no image uploads; fonts are fetched from the CDN on first load.
+
+
+## 更新日志
+
+- **v1.2.0（2026-12-16）海报版**：海报比例与印刷尺寸、9 款版式预设、信息块（含本地二维码）、一键改尺寸、字体搭配、配色方案库、装饰元素包、形状裁切与拼贴格、品牌套件、本地去底色、样机预览、印刷检查 + PDF、系列海报变体；三步教程引导；反馈入口。
+- **v1.1.0（2026-12-14）**：十二项功能补全（撤销/重做、图层顺序、正文增删复制、旋转翻转、文字底色条、贴纸/形状层、照片处理、竖排、吸附参考线、键盘操作、批量导出、多比例与多格式导出），界面重排为图层列表 + 属性面板，改名「五步封面 · FiveStep Cover」并加 CALMSKY 出品署名。
+- **v1.0.0（2026-12-13）**：初版封面排版工具——单文件、25 款免费字体、模板 JSON 导入导出、多尺寸 PNG 导出。
+
+## 反馈
+
+哪里不好用、想要什么功能，欢迎提：[GitHub Issues](https://github.com/levyliuyancong-dot/fivestep-cover/issues/new)（工具右上角「反馈」按钮会自动带上模板）；没有 GitHub 账号的话，在工具里点「反馈 → 复制模板」，填好后从你找到这个工具的地方发给作者。
 
 ## 许可证
 
