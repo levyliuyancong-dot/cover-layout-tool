@@ -5,7 +5,7 @@
   <img src="calmsky-logo.svg" alt="by CALMSKY · Culture Technology Studio" width="240">
 </picture>
 
-免费的在线封面与海报排版工具。设计原则只有一条：**五步之内找不到你要的东西，就是没用的**——所以界面只露当前图层的设置，常用任务全部 3 步以内。AI 出图解决「有没有画面」，标题压哪、字多大、留白多少还是手搓的活——这个工具就做手搓那一半：做抖音封面、小红书封面、活动海报不用开 Photoshop，拖入照片、改标题、点导出。单文件、零依赖，所有处理都在本地浏览器完成，不上传任何图片，手机也能用。首次打开有三步上手引导，右上角「? 教程」随时可重看。当前版本 **v1.2.0**，遇到问题或想要新功能，点右上角「反馈」。
+免费的在线封面与海报排版工具。设计原则只有一条：**五步之内找不到你要的东西，就是没用的**——所以界面只露当前图层的设置，常用任务全部 3 步以内。AI 出图解决「有没有画面」，标题压哪、字多大、留白多少还是手搓的活——这个工具就做手搓那一半：做抖音封面、小红书封面、活动海报不用开 Photoshop，拖入照片、改标题、点导出。单文件、零依赖，所有处理都在本地浏览器完成，不上传任何图片，手机也能用。首次打开有三步上手引导，右上角「? 教程」随时可重看。当前版本 **v1.2.1**，遇到问题或想要新功能，点右上角「反馈」。
 
 ## ▶ 在线使用（免安装）
 
@@ -60,7 +60,7 @@
 - **导出**：PNG / JPG / WebP（JPG、WebP 带质量调节），尺寸随画布比例可选。
 - **字体**：25 款免费字体（19 款 jsDelivr CDN 在线加载 + 6 款 Mac 系统字体），包括站酷快乐体、优设标题黑、庞门正道、阿里妈妈数黑、钉钉进步体、猫啃珠圆体、马善政、霞鹜文楷等，均为可免费商用字体，各自遵循其原始授权；也可上传自己的字体。
 - **模板与存档**：排版自动存档，刷新自动恢复；模板 JSON 导出/导入，方便备份与分享。
-- **本地处理**：图片不上传服务器；首次打开需联网加载字体，之后浏览器缓存。
+- **本地处理**：图片不上传服务器；首次打开需联网加载字体，之后浏览器缓存。访问与导出次数用 GoatCounter 匿名统计，不收集图片和个人信息（详见下方「隐私」）。
 
 ## 使用
 
@@ -83,14 +83,19 @@
 
 ## English summary
 
-FiveStep Cover is a single-file, zero-dependency cover and poster layout editor, built on one rule: if you can't find what you need within five steps, the tool is useless — every common task takes at most three. AI can generate the picture; where the title sits, how big the type is, and how much whitespace breathes is still hand work — this tool does the hand half. Layer list plus per-layer inspector, undo/redo, drag-to-reorder layers, unlimited text layers with vertical typesetting and text backplates, sticker/shape layers, photo adjustments, snap guides, keyboard shortcuts, batch export as ZIP, and PNG/JPG/WebP export. Poster side: A-series / 50×70 / 2:3 movie / 18×24 / roll-up ratios with true-millimetre dpi-mapped export, 9 one-click layout presets that keep your text and photo, info blocks (date/venue/price/number/badge/tagline/QR code, generated locally), font-pairing and colour-scheme presets, code-drawn decorations, shape crops and collage grids, brand kits, local background-colour removal, mockup previews (framed wall / phone / street board), print checks with PDF export, and series variants packed as ZIP. Ships with 25 free Chinese fonts (19 from the jsDelivr CDN, 6 macOS system fonts), autosaves locally, supports template JSON import/export and touch dragging. Editing runs locally in your browser — no image uploads; fonts are fetched from the CDN on first load.
+FiveStep Cover is a single-file, zero-dependency cover and poster layout editor, built on one rule: if you can't find what you need within five steps, the tool is useless — every common task takes at most three. AI can generate the picture; where the title sits, how big the type is, and how much whitespace breathes is still hand work — this tool does the hand half. Layer list plus per-layer inspector, undo/redo, drag-to-reorder layers, unlimited text layers with vertical typesetting and text backplates, sticker/shape layers, photo adjustments, snap guides, keyboard shortcuts, batch export as ZIP, and PNG/JPG/WebP export. Poster side: A-series / 50×70 / 2:3 movie / 18×24 / roll-up ratios with true-millimetre dpi-mapped export, 9 one-click layout presets that keep your text and photo, info blocks (date/venue/price/number/badge/tagline/QR code, generated locally), font-pairing and colour-scheme presets, code-drawn decorations, shape crops and collage grids, brand kits, local background-colour removal, mockup previews (framed wall / phone / street board), print checks with PDF export, and series variants packed as ZIP. Ships with 25 free Chinese fonts (19 from the jsDelivr CDN, 6 macOS system fonts), autosaves locally, supports template JSON import/export and touch dragging. Editing runs locally in your browser — no image uploads; fonts are fetched from the CDN on first load. Visits and export counts are measured anonymously with GoatCounter; no images or personal information are collected.
 
 
 ## 更新日志
 
+- **v1.2.1（2026-12-16）**：接入 GoatCounter 匿名访问统计，分别统计普通导出、批量导出、样机导出、PDF 导出与系列导出次数；界面与 README 明说隐私边界，统计脚本被拦截或离线时工具照常使用。
 - **v1.2.0（2026-12-16）海报版**：海报比例与印刷尺寸、9 款版式预设、信息块（含本地二维码）、一键改尺寸、字体搭配、配色方案库、装饰元素包、形状裁切与拼贴格、品牌套件、本地去底色、样机预览、印刷检查 + PDF、系列海报变体；三步教程引导；反馈入口。
 - **v1.1.0（2026-12-14）**：十二项功能补全（撤销/重做、图层顺序、正文增删复制、旋转翻转、文字底色条、贴纸/形状层、照片处理、竖排、吸附参考线、键盘操作、批量导出、多比例与多格式导出），界面重排为图层列表 + 属性面板，改名「五步封面 · FiveStep Cover」并加 CALMSKY 出品署名。
 - **v1.0.0（2026-12-13）**：初版封面排版工具——单文件、25 款免费字体、模板 JSON 导入导出、多尺寸 PNG 导出。
+
+## 隐私
+
+匿名统计访问与导出次数，不收集图片和个人信息，图片只在你的浏览器里处理。统计使用 [GoatCounter](https://www.goatcounter.com/)（无 cookie 的匿名统计）：记录页面访问，以及普通导出、批量导出、样机导出、PDF 导出、系列导出这五类事件的次数；不记录你做的图、输入的文字或文件名。统计脚本加载失败、被浏览器拦截或离线打开时，工具照常使用。
 
 ## 反馈
 
